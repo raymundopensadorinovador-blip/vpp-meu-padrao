@@ -278,70 +278,108 @@ const [erro, setErro] = useState("");
   return (
     <main className="min-h-screen bg-[#F7F3EC] px-4 py-6 text-[#2F2A24] sm:px-6 lg:px-8">
       <section className="mx-auto w-full max-w-6xl">
-        <header className="mb-6 rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-            <div className="min-w-0">
-              <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
-                Área clínica
-              </p>
+      <header className="mb-6 overflow-hidden rounded-3xl border border-[#E5DDD2] bg-white shadow-sm">
+  <div className="border-b border-[#E5DDD2] bg-[#FFF8EE] p-5 sm:p-7">
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+      <div className="min-w-0">
+        <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
+          Área clínica
+        </p>
 
-              <h1 className="text-2xl font-semibold tracking-tight text-[#2F2A24] sm:text-3xl">
-                Painel do terapeuta
-              </h1>
+        <h1 className="break-words text-2xl font-semibold tracking-tight text-[#2F2A24] sm:text-3xl [overflow-wrap:anywhere]">
+          Painel do terapeuta
+        </h1>
 
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
-                {nomeUsuario
-                  ? `${nomeUsuario}, acompanhe pacientes vinculados, resultados do teste VPP e registros de situações reais.`
-                  : "Acompanhe pacientes vinculados, resultados do teste VPP e registros de situações reais."}
-              </p>
-            </div>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
+          {nomeUsuario
+            ? `${nomeUsuario}, acompanhe pacientes vinculados, próximas sessões, resultados do teste VPP, anamnese e registros clínicos em um só lugar.`
+            : "Acompanhe pacientes vinculados, próximas sessões, resultados do teste VPP, anamnese e registros clínicos em um só lugar."}
+        </p>
+      </div>
 
-            <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-              <Link
-                href="/perfil"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
-              >
-                Meu perfil
-              </Link>
-              <button
-  type="button"
-  onClick={handleUsarComoPaciente}
-  disabled={ativandoModoPaciente}
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
->
-  {ativandoModoPaciente ? "Ativando..." : "Usar como paciente"}
-</button>
-<Link
-  href="/clinico/perfil-profissional"
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
->
-  Perfil profissional
-</Link>
+      <div className="grid w-full gap-3 sm:grid-cols-2 lg:w-[460px]">
+        <Link
+          href="/clinico/perfil-profissional"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+        >
+          Perfil profissional
+        </Link>
 
-<Link
-  href="/clinico/financeiro"
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] px-5 text-sm font-semibold text-[#8A2E2B] shadow-sm transition hover:bg-white lg:w-auto"
->
-  Financeiro
-</Link>
+        <Link
+          href="/clinico/financeiro"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#8A2E2B] shadow-sm transition hover:bg-[#FFF8EE]"
+        >
+          Financeiro
+        </Link>
 
-<Link
-  href="/clinico/sobre"
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
->
-  Sobre a área clínica
-</Link> 
+        <Link
+          href="/perfil"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+        >
+          Minha conta
+        </Link>
 
-              <button
-                type="button"
-                onClick={handleSair}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
-              >
-                Sair
-              </button>
-            </div>
-          </div>
-        </header>
+        <button
+          type="button"
+          onClick={handleUsarComoPaciente}
+          disabled={ativandoModoPaciente}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {ativandoModoPaciente ? "Ativando..." : "Usar como paciente"}
+        </button>
+
+        <Link
+          href="/clinico/sobre"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+        >
+          Sobre a área clínica
+        </Link>
+
+        <button
+          type="button"
+          onClick={handleSair}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#E8C7C0] bg-white px-5 text-sm font-medium text-[#9A4A3F] shadow-sm transition hover:bg-red-50"
+        >
+          Sair
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div className="grid gap-4 p-5 sm:p-7 md:grid-cols-3">
+    <article className="rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-4">
+      <p className="text-sm font-semibold text-[#2F2A24]">
+        Acompanhamento clínico
+      </p>
+
+      <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+        Veja pacientes vinculados, registros reais, anamnese e evolução do
+        acompanhamento.
+      </p>
+    </article>
+
+    <article className="rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-4">
+      <p className="text-sm font-semibold text-[#2F2A24]">
+        Preparação de sessões
+      </p>
+
+      <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+        Use próximas sessões, pré-sessão, sonhos e histórico para organizar a
+        condução clínica.
+      </p>
+    </article>
+
+    <article className="rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-4">
+      <p className="text-sm font-semibold text-[#2F2A24]">
+        Gestão profissional
+      </p>
+
+      <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+        Acesse perfil profissional, financeiro e informações da área clínica.
+      </p>
+    </article>
+  </div>
+</header> 
 
         {erro && (
           <div className="mb-6 rounded-2xl border border-[#E8C7C0] bg-red-50 px-4 py-3 text-sm leading-6 text-[#8A2E2B]">
@@ -409,92 +447,163 @@ const [erro, setErro] = useState("");
           </article>
           </section>
 
-          <section className="mb-6 rounded-3xl border border-[#D8C7B1] bg-[#FFF8EE] p-5 shadow-sm sm:p-7">
-  <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-    <div className="min-w-0">
-      <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
-        Próximas sessões
-      </p>
+          <section className="mb-6 overflow-hidden rounded-3xl border border-[#D8C7B1] bg-white shadow-sm">
+  <div className="border-b border-[#E5DDD2] bg-[#FFF8EE] p-5 sm:p-7">
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="min-w-0">
+        <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
+          Próximas sessões
+        </p>
 
-      {proximaSessaoDoPainel?.next_session_date ? (
-        <>
-          <h2 className="break-words text-xl font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
-            Mais próxima: {proximaSessaoDoPainel.patient_name} —{" "}
-            {formatarDataHora(proximaSessaoDoPainel.next_session_date)}
-          </h2>
+        {proximaSessaoDoPainel?.next_session_date ? (
+          <>
+            <h2 className="break-words text-xl font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+              Próxima sessão com {proximaSessaoDoPainel.patient_name}
+            </h2>
 
-          <p className="mt-3 text-sm leading-6 text-[#5F564C]">
-            Lista de próximas sessões registradas no controle clínico.
-          </p>
-        </>
-      ) : (
-        <>
-          <h2 className="text-xl font-semibold text-[#2F2A24]">
-            Nenhuma próxima sessão registrada
-          </h2>
+            <p className="mt-2 text-sm font-semibold text-[#8A2E2B]">
+              {formatarDataHora(proximaSessaoDoPainel.next_session_date)}
+            </p>
 
-          <p className="mt-3 text-sm leading-6 text-[#5F564C]">
-            Quando você registrar uma próxima sessão em algum paciente, ela
-            aparecerá aqui no painel.
-          </p>
-        </>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
+              Acompanhe os próximos atendimentos registrados e acesse
+              rapidamente o controle de sessões de cada paciente.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className="text-xl font-semibold text-[#2F2A24]">
+              Nenhuma próxima sessão registrada
+            </h2>
+
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
+              Quando você registrar uma próxima sessão em algum paciente, ela
+              aparecerá aqui no painel para facilitar a organização clínica.
+            </p>
+          </>
+        )}
+      </div>
+
+      {proximaSessaoDoPainel?.patient_id && (
+        <Link
+          href={`/clinico/pacientes/${proximaSessaoDoPainel.patient_id}/sessoes`}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
+        >
+          Abrir mais próxima
+        </Link>
       )}
     </div>
-
-    {proximaSessaoDoPainel?.patient_id && (
-      <Link
-        href={`/clinico/pacientes/${proximaSessaoDoPainel.patient_id}/sessoes`}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
-      >
-        Abrir mais próxima
-      </Link>
-    )}
   </div>
 
-  {proximasSessoesPainel.length > 0 && (
-    <div className="max-h-64 overflow-y-auto pr-1">
-      <div className="space-y-3">
-        {proximasSessoesPainel.map((sessao) => (
-          <div
-            key={`${sessao.patient_id}-${sessao.next_session_date}`}
-            className="rounded-2xl border border-[#D8C7B1] bg-white p-4"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0">
-                <p className="break-words text-sm font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
-                  {sessao.patient_name}
-                </p>
+  {proximasSessoesPainel.length === 0 ? (
+    <div className="p-5 sm:p-7">
+      <div className="rounded-2xl border border-dashed border-[#D8C7B1] bg-[#F7F3EC] p-5">
+        <p className="text-sm font-medium text-[#2F2A24]">
+          Sem sessões futuras na agenda.
+        </p>
 
-                <p className="mt-1 text-sm leading-6 text-[#5F564C]">
-                  {formatarDataHora(sessao.next_session_date)}
-                </p>
+        <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+          As sessões aparecem aqui quando forem registradas com próxima data no
+          controle clínico do paciente.
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div className="p-5 sm:p-7">
+      <div className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+        <article className="rounded-3xl bg-[#2F2A24] p-5 text-white shadow-sm">
+          <p className="text-sm font-medium text-white/70">
+            Sessão mais próxima
+          </p>
 
-                {sessao.title && (
-                  <p className="mt-1 break-words text-xs text-[#8A7A68] [overflow-wrap:anywhere]">
-                    {sessao.title}
-                  </p>
-                )}
-              </div>
+          <h3 className="mt-3 break-words text-2xl font-semibold leading-tight text-white [overflow-wrap:anywhere]">
+            {proximaSessaoDoPainel?.patient_name || "Paciente"}
+          </h3>
 
-              <div className="flex flex-wrap gap-2 sm:justify-end">
-                <span className="w-fit rounded-2xl border border-[#D8C7B1] bg-[#F7F3EC] px-3 py-2 text-xs font-semibold capitalize text-[#5F564C]">
-                  {sessao.session_status || "agendada"}
-                </span>
+          <p className="mt-3 text-sm font-semibold text-white/90">
+            {formatarDataHora(proximaSessaoDoPainel?.next_session_date)}
+          </p>
 
-                <Link
-                  href={`/clinico/pacientes/${sessao.patient_id}/sessoes`}
-                  className="w-fit rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#5F564C] transition hover:bg-[#FFF8EE]"
-                >
-                  Abrir
-                </Link>
-              </div>
+          {proximaSessaoDoPainel?.title && (
+            <p className="mt-3 break-words text-sm leading-6 text-white/75 [overflow-wrap:anywhere]">
+              {proximaSessaoDoPainel.title}
+            </p>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold capitalize text-white/85">
+              {proximaSessaoDoPainel?.session_status || "agendada"}
+            </span>
+
+            <Link
+              href={`/clinico/pacientes/${proximaSessaoDoPainel?.patient_id}/sessoes`}
+              className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/15"
+            >
+              Abrir sessões
+            </Link>
+          </div>
+        </article>
+
+        <article className="rounded-3xl border border-[#E5DDD2] bg-[#F7F3EC] p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-[#2F2A24]">
+                Agenda clínica próxima
+              </p>
+
+              <p className="mt-1 text-xs text-[#8A7A68]">
+                {proximasSessoesPainel.length} sessão(ões) futura(s)
+                registrada(s).
+              </p>
             </div>
           </div>
-        ))}
+
+          <div className="max-h-72 overflow-y-auto pr-1">
+            <div className="space-y-3">
+              {proximasSessoesPainel.map((sessao) => (
+                <div
+                  key={`${sessao.patient_id}-${sessao.next_session_date}`}
+                  className="rounded-2xl border border-[#E5DDD2] bg-white p-4"
+                >
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+                        {sessao.patient_name}
+                      </p>
+
+                      <p className="mt-1 text-sm leading-6 text-[#5F564C]">
+                        {formatarDataHora(sessao.next_session_date)}
+                      </p>
+
+                      {sessao.title && (
+                        <p className="mt-1 line-clamp-2 break-words text-xs text-[#8A7A68] [overflow-wrap:anywhere]">
+                          {sessao.title}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 sm:justify-end">
+                      <span className="w-fit rounded-2xl border border-[#D8C7B1] bg-[#F7F3EC] px-3 py-2 text-xs font-semibold capitalize text-[#5F564C]">
+                        {sessao.session_status || "agendada"}
+                      </span>
+
+                      <Link
+                        href={`/clinico/pacientes/${sessao.patient_id}/sessoes`}
+                        className="w-fit rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#5F564C] transition hover:bg-[#FFF8EE]"
+                      >
+                        Abrir
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   )}
-</section>
+</section>       
 
 <section className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
@@ -530,104 +639,135 @@ const [erro, setErro] = useState("");
             ) : (
               <div className="max-h-[70vh] overflow-y-auto pr-1 sm:max-h-[620px]">
                 <div className="space-y-3">
-                  {pacientes.map((paciente) => (
-                  <Link
-                    key={paciente.patient_id}
-                    href={`/clinico/pacientes/${paciente.patient_id}`}
-                    className="block rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-4 transition hover:bg-[#FFF8EE] hover:shadow-sm"
-                  >
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0">
-                        <h3 className="text-base font-semibold text-[#2F2A24]">
-                          {paciente.patient_name}
-                        </h3>
+                {pacientes.map((paciente) => (
+  <Link
+    key={paciente.patient_id}
+    href={`/clinico/pacientes/${paciente.patient_id}`}
+    className="block overflow-hidden rounded-3xl border border-[#E5DDD2] bg-[#F7F3EC] transition hover:bg-[#FFF8EE] hover:shadow-sm"
+  >
+    <div className="border-b border-[#E5DDD2] bg-white p-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="break-words text-base font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+            {paciente.patient_name}
+          </h3>
 
-                        <p className="mt-1 break-words text-sm text-[#5F564C]">
-                          {paciente.patient_email}
-                        </p>
+          <p className="mt-1 break-words text-sm text-[#5F564C] [overflow-wrap:anywhere]">
+            {paciente.patient_email}
+          </p>
 
-                        <p className="mt-2 text-xs text-[#8A7A68]">
-                          Vinculado em {formatarData(paciente.linked_at)}
-                        </p>
-                      </div>
+          <p className="mt-2 text-xs text-[#8A7A68]">
+            Vinculado em {formatarData(paciente.linked_at)}
+          </p>
+        </div>
 
-                      <div className="flex flex-wrap gap-2 sm:justify-end">
-  <span className="rounded-2xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs font-semibold text-blue-700">
-    {paciente.latest_profile || "Sem teste"}
-  </span>
+        <div className="flex flex-wrap gap-2 sm:justify-end">
+          <span
+            className={`rounded-2xl border px-3 py-2 text-xs font-semibold ${
+              paciente.latest_profile
+                ? "border-blue-200 bg-blue-50/70 text-blue-700"
+                : "border-[#D8C7B1] bg-white text-[#8A7A68]"
+            }`}
+          >
+            {paciente.latest_profile ? "Teste recebido" : "Sem teste"}
+          </span>
 
-  <span className="rounded-2xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs font-semibold text-amber-700">
-    {Number(paciente.situation_count || 0)} registro(s)
-  </span>
+          {paciente.anamnesis_current_version &&
+          paciente.anamnesis_current_version > 0 ? (
+            <span className="rounded-2xl border border-green-200 bg-green-50 px-3 py-2 text-xs font-semibold text-green-700">
+              Anamnese v{paciente.anamnesis_current_version}
+            </span>
+          ) : (
+            <span className="rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#8A7A68]">
+              Anamnese pendente
+            </span>
+          )}
 
-  {paciente.anamnesis_current_version && paciente.anamnesis_current_version > 0 ? (
-    <span className="rounded-2xl border border-green-200 bg-green-50 px-3 py-2 text-xs font-semibold text-green-700">
-      Anamnese v{paciente.anamnesis_current_version}
-    </span>
-  ) : (
-    <span className="rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#8A7A68]">
-      Anamnese pendente
-    </span>
-  )}
-{paciente.next_session_date && (
-  <span className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] px-3 py-2 text-xs font-semibold text-[#8A2E2B]">
-    Sessão marcada
-  </span>
-)}  
-</div> 
-<div className="rounded-2xl bg-white p-3">
-  <p className="text-xs font-medium text-[#8A7A68]">
-    Próxima sessão
-  </p>
+          {paciente.next_session_date ? (
+            <span className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] px-3 py-2 text-xs font-semibold text-[#8A2E2B]">
+              Sessão marcada
+            </span>
+          ) : (
+            <span className="rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#8A7A68]">
+              Sem sessão
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
 
-  <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
-    {paciente.next_session_date
-      ? formatarDataHora(paciente.next_session_date)
-      : "Não agendada"}
-  </p>
-</div>
-                    </div>
+    <div className="p-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl bg-white p-3">
+          <p className="text-xs font-medium text-[#8A7A68]">
+            Perfil predominante
+          </p>
 
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      <div className="rounded-2xl bg-white p-3">
-                        <p className="text-xs font-medium text-[#8A7A68]">
-                          Último teste
-                        </p>
+          <p className="mt-1 break-words text-sm font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+            {paciente.latest_profile || "Ainda sem resultado"}
+          </p>
+        </div>
 
-                        <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
-                          {formatarData(paciente.latest_test_at)}
-                        </p>
-                      </div>
+        <div className="rounded-2xl bg-white p-3">
+          <p className="text-xs font-medium text-[#8A7A68]">
+            Último teste
+          </p>
 
-                      <div className="rounded-2xl bg-white p-3">
-                        <p className="text-xs font-medium text-[#8A7A68]">
-                          Perfil predominante
-                        </p>
+          <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
+            {formatarData(paciente.latest_test_at)}
+          </p>
+        </div>
 
-                        <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
-                          {paciente.latest_profile || "Ainda sem resultado"}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-white p-3">
-  <p className="text-xs font-medium text-[#8A7A68]">
-    Anamnese
-  </p>
+        <div className="rounded-2xl bg-white p-3">
+          <p className="text-xs font-medium text-[#8A7A68]">
+            Registros reais
+          </p>
 
-  <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
-    {paciente.anamnesis_current_version && paciente.anamnesis_current_version > 0
-      ? `Versão ${paciente.anamnesis_current_version}`
-      : "Pendente"}
-  </p>
+          <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
+            {Number(paciente.situation_count || 0)} registro(s)
+          </p>
+        </div>
 
-  {paciente.anamnesis_last_submitted_at && (
-    <p className="mt-1 text-xs text-[#8A7A68]">
-      Atualizada em {formatarData(paciente.anamnesis_last_submitted_at)}
-    </p>
-  )}
-</div> 
-                    </div>
-                  </Link>
-                      ))}
+        <div className="rounded-2xl bg-white p-3">
+          <p className="text-xs font-medium text-[#8A7A68]">
+            Próxima sessão
+          </p>
+
+          <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
+            {paciente.next_session_date
+              ? formatarDataHora(paciente.next_session_date)
+              : "Não agendada"}
+          </p>
+
+          {paciente.next_session_title && (
+            <p className="mt-1 line-clamp-2 break-words text-xs text-[#8A7A68] [overflow-wrap:anywhere]">
+              {paciente.next_session_title}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 rounded-2xl border border-[#E5DDD2] bg-white p-3">
+        <p className="text-xs font-medium text-[#8A7A68]">
+          Anamnese
+        </p>
+
+        <p className="mt-1 text-sm font-semibold text-[#2F2A24]">
+          {paciente.anamnesis_current_version &&
+          paciente.anamnesis_current_version > 0
+            ? `Versão ${paciente.anamnesis_current_version}`
+            : "Pendente"}
+        </p>
+
+        {paciente.anamnesis_last_submitted_at && (
+          <p className="mt-1 text-xs text-[#8A7A68]">
+            Atualizada em {formatarData(paciente.anamnesis_last_submitted_at)}
+          </p>
+        )}
+      </div>
+    </div>
+  </Link>
+))}
                       </div>
                     </div>
                   )}
