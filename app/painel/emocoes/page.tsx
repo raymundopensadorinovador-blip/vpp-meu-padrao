@@ -312,10 +312,20 @@ export default function EmocoesPage() {
     riskLevel: RiskLevel;
   }) {
     try {
+      const { data: sessaoAtual } = await supabase.auth.getSession();
+  
+      const token = sessaoAtual.session?.access_token || "";
+  
+      if (!token) {
+        console.error("Push bloqueado: sessão sem token de acesso.");
+        return false;
+      }
+  
       const response = await fetch("/api/push/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           userId: params.therapistId,
@@ -328,11 +338,19 @@ export default function EmocoesPage() {
               ? "Um paciente vinculado registrou possível risco emocional importante. Acesse o painel clínico para avaliar."
               : "Um paciente vinculado registrou sofrimento emocional intenso. Acesse o painel clínico para acompanhar.",
           url: "/clinico/painel",
+          eventType: "generic",
         }),
       });
   
+      const resposta = await response.json().catch(() => null);
+  
       if (!response.ok) {
-        console.error("Erro ao enviar push de alerta clínico:", await response.text());
+        console.error("Erro ao enviar push de alerta clínico:", resposta);
+        return false;
+      }
+  
+      if (resposta?.sent === false) {
+        console.warn("Push não enviado:", resposta);
         return false;
       }
   
