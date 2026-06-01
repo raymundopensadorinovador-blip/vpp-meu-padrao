@@ -34,6 +34,18 @@ type ProximaSessaoPainel = {
   next_session_date: string | null;
 };
 
+type AlertaRiscoClinico = {
+  id: string;
+  patient_id: string;
+  therapist_id: string;
+  emotional_checkin_id: string | null;
+  risk_level: string;
+  risk_reason: string;
+  status: string;
+  created_at: string;
+  patient_name?: string;
+};
+
 export default function ClinicoPainelPage() {
   const router = useRouter();
 
@@ -45,6 +57,8 @@ const [pacientes, setPacientes] = useState<PacienteVinculado[]>([]);
 const [proximasSessoesPainel, setProximasSessoesPainel] = useState<
   ProximaSessaoPainel[]
 >([]);
+const [alertasRisco, setAlertasRisco] = useState<AlertaRiscoClinico[]>([]);
+const [marcandoAlerta, setMarcandoAlerta] = useState<string | null>(null);
 const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -102,9 +116,10 @@ const [erro, setErro] = useState("");
         if (idsPacientes.length === 0) {
           setPacientes([]);
           setProximasSessoesPainel([]);
+          setAlertasRisco([]);
           setCarregando(false);
           return;
-        }  
+        } 
         
         const { data: anamnesesDosPacientes, error: erroAnamneses } = await supabase
           .from("patient_anamneses")
@@ -138,6 +153,26 @@ const [erro, setErro] = useState("");
           listaPacientes.map((paciente) => [paciente.patient_id, paciente.patient_name])
         );
         
+        const { data: alertasClinicos, error: erroAlertasClinicos } = await supabase
+        .from("clinical_risk_alerts")
+        .select(
+          "id, patient_id, therapist_id, emotional_checkin_id, risk_level, risk_reason, status, created_at"
+        )
+        .in("patient_id", idsPacientes)
+        .eq("status", "new")
+        .order("created_at", { ascending: false });
+      
+      if (erroAlertasClinicos) {
+        console.error("ERRO AO BUSCAR ALERTAS CLÍNICOS:", erroAlertasClinicos);
+      }
+      
+      const alertasComNome = (alertasClinicos || []).map((alerta) => ({
+        ...alerta,
+        patient_name: nomesPacientesPorId.get(alerta.patient_id) || "Paciente",
+      }));
+      
+      setAlertasRisco(alertasComNome);
+
         const todasProximasSessoes = (sessoesDosPacientes || []).map((sessao) => ({
           patient_id: sessao.patient_id,
           patient_name: nomesPacientesPorId.get(sessao.patient_id) || "Paciente",
@@ -212,6 +247,33 @@ const [erro, setErro] = useState("");
   async function handleSair() {
     await supabase.auth.signOut();
     router.replace("/login");
+  }
+
+  async function handleMarcarAlertaAcompanhado(alertaId: string) {
+    setErro("");
+    setMarcandoAlerta(alertaId);
+  
+    try {
+      const { error } = await supabase
+        .from("clinical_risk_alerts")
+        .update({
+          status: "handled",
+          handled_at: new Date().toISOString(),
+        })
+        .eq("id", alertaId);
+  
+      if (error) {
+        console.error("ERRO AO MARCAR ALERTA COMO ACOMPANHADO:", error);
+        setErro("Não foi possível marcar o alerta como acompanhado.");
+        return;
+      }
+  
+      setAlertasRisco((alertasAtuais) =>
+        alertasAtuais.filter((alerta) => alerta.id !== alertaId)
+      );
+    } finally {
+      setMarcandoAlerta(null);
+    }
   }
 
   function formatarData(data: string | null) {
@@ -386,6 +448,90 @@ const [erro, setErro] = useState("");
             {erro}
           </div>
         )}
+
+{alertasRisco.length > 0 && (
+  <section className="mb-6 overflow-hidden rounded-3xl border border-[#E8C7C0] bg-white shadow-sm">
+    <div className="border-b border-[#E8C7C0] bg-red-50 p-5 sm:p-7">
+      <p className="mb-2 text-sm font-semibold text-[#9A4A3F]">
+        Alerta de segurança emocional
+      </p>
+
+      <h2 className="text-xl font-semibold text-[#2F2A24]">
+        {alertasRisco.length === 1
+          ? "Há 1 alerta clínico novo para acompanhar"
+          : `Há ${alertasRisco.length} alertas clínicos novos para acompanhar`}
+      </h2>
+
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
+        Um paciente vinculado registrou sofrimento intenso ou possível risco na
+        área “O que estou sentindo agora?”. Avalie o registro, tente contato com
+        o paciente e, se necessário, use a rede de apoio ou contato de
+        emergência informado.
+      </p>
+    </div>
+
+    <div className="p-5 sm:p-7">
+      <div className="space-y-3">
+        {alertasRisco.map((alerta) => (
+          <article
+            key={alerta.id}
+            className="rounded-2xl border border-[#E8C7C0] bg-[#FFF8EE] p-4"
+          >
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div className="min-w-0">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-2xl border border-[#E8C7C0] bg-red-50 px-3 py-2 text-xs font-semibold uppercase text-[#9A4A3F]">
+                    {alerta.risk_level === "high"
+                      ? "Risco alto"
+                      : "Atenção clínica"}
+                  </span>
+
+                  <span className="rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#5F564C]">
+                    {formatarDataHora(alerta.created_at)}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 break-words text-base font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+                  {alerta.patient_name}
+                </h3>
+
+                <p className="mt-2 break-words text-sm leading-6 text-[#5F564C] [overflow-wrap:anywhere]">
+                  {alerta.risk_reason}
+                </p>
+
+                <p className="mt-3 text-xs leading-5 text-[#8A7A68]">
+                  Este alerta não é diagnóstico automático. Ele indica que o
+                  paciente marcou respostas que exigem avaliação humana e
+                  acompanhamento cuidadoso.
+                </p>
+              </div>
+
+              <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto lg:flex-col">
+                <Link
+                  href={`/clinico/pacientes/${alerta.patient_id}`}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-48"
+                >
+                  Abrir paciente
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => handleMarcarAlertaAcompanhado(alerta.id)}
+                  disabled={marcandoAlerta === alerta.id}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] disabled:cursor-not-allowed disabled:opacity-60 lg:w-48"
+                >
+                  {marcandoAlerta === alerta.id
+                    ? "Marcando..."
+                    : "Marcar acompanhado"}
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
         <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">

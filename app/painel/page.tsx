@@ -855,7 +855,7 @@ setNomeUsuario(perfil.name || "");
           </div>
         </section>
 
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">
     <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
       01
@@ -906,75 +906,97 @@ setNomeUsuario(perfil.name || "");
     </div>
 
     <h3 className="text-lg font-semibold text-[#2F2A24]">
+      O que estou sentindo agora?
+    </h3>
+
+    <p className="mt-3 text-sm leading-6 text-[#5F564C]">
+      Responda algumas perguntas para nomear melhor sua emoção do momento,
+      sem diagnóstico e sem julgamento.
+    </p>
+
+    <Link
+      href="/painel/emocoes"
+      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+    >
+      Fazer leitura emocional
+    </Link>
+  </article>
+
+  <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">
+    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
+      04
+    </div>
+
+    <h3 className="text-lg font-semibold text-[#2F2A24]">
       Diário de sonhos
     </h3>
 
-            <p className="mt-3 text-sm leading-6 text-[#5F564C]">
-              Registre sonhos, emoções, pessoas, lugares e imagens marcantes
-              para organizar material clínico sem interpretações automáticas.
-            </p>
+    <p className="mt-3 text-sm leading-6 text-[#5F564C]">
+      Registre sonhos, emoções, pessoas, lugares e imagens marcantes
+      para organizar material clínico sem interpretações automáticas.
+    </p>
 
-            <Link
-              href="/sonhos"
-              className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
-            >
-              Abrir diário
-            </Link>
-          </article>
+    <Link
+      href="/sonhos"
+      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+    >
+      Abrir diário
+    </Link>
+  </article>
 
-          <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
-              04
-            </div>
+  <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">
+    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
+      05
+    </div>
 
-            <h3 className="text-lg font-semibold text-[#2F2A24]">
-              Registrar situação real
-            </h3>
+    <h3 className="text-lg font-semibold text-[#2F2A24]">
+      Registrar situação real
+    </h3>
 
-            <p className="mt-3 text-sm leading-6 text-[#5F564C]">
-              Registre acontecimentos concretos: o que você esperava, pensou,
-              sentiu, fez e percebeu depois.
-            </p>
+    <p className="mt-3 text-sm leading-6 text-[#5F564C]">
+      Registre acontecimentos concretos: o que você esperava, pensou,
+      sentiu, fez e percebeu depois.
+    </p>
 
-            <div className="mt-5 flex flex-col gap-3">
-              <Link
-                href="/situacoes/nova"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
-              >
-                Registrar situação
-              </Link>
+    <div className="mt-5 flex flex-col gap-3">
+      <Link
+        href="/situacoes/nova"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+      >
+        Registrar situação
+      </Link>
 
-              <Link
-                href="/situacoes"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#F7F3EC] px-5 text-sm font-semibold text-[#5F564C] transition hover:bg-[#FFF8EE]"
-              >
-                Ver registros
-              </Link>
-            </div>
-          </article>
+      <Link
+        href="/situacoes"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#F7F3EC] px-5 text-sm font-semibold text-[#5F564C] transition hover:bg-[#FFF8EE]"
+      >
+        Ver registros
+      </Link>
+    </div>
+  </article>
 
-          <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
-              05
-            </div>
+  <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm">
+    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F7F3EC] text-lg">
+      06
+    </div>
 
-            <h3 className="text-lg font-semibold text-[#2F2A24]">
-              Acompanhar evolução
-            </h3>
+    <h3 className="text-lg font-semibold text-[#2F2A24]">
+      Acompanhar evolução
+    </h3>
 
-            <p className="mt-3 text-sm leading-6 text-[#5F564C]">
-              Acompanhe repetições, áreas mais sensíveis, intensidade emocional
-              e mudanças no modo de responder.
-            </p>
+    <p className="mt-3 text-sm leading-6 text-[#5F564C]">
+      Acompanhe repetições, áreas mais sensíveis, intensidade emocional
+      e mudanças no modo de responder.
+    </p>
 
-            <Link
-              href="/resultado"
-              className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
-            >
-              Ver meu resultado
-            </Link>
-          </article>   
-        </section>
+    <Link
+      href="/resultado"
+      className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+    >
+      Ver meu resultado
+    </Link>
+  </article>
+</section> 
 
         <section className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <article className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
@@ -1023,21 +1045,37 @@ setNomeUsuario(perfil.name || "");
         </section>
         </section>
 
-<div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+        <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
+  <Link
+    href="/painel/emocoes"
+    aria-label="Registrar emoção"
+    title="Emoção"
+    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D8C7B1] bg-white text-lg font-semibold text-[#2F2A24] shadow-lg transition hover:bg-[#FFF8EE] sm:h-12 sm:w-auto sm:px-4 sm:text-sm"
+  >
+    <span className="sm:hidden">💭</span>
+    <span className="hidden sm:inline">💭 Emoção</span>
+  </Link>
+
   <Link
     href="/sonhos"
-    className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8C7B1] bg-white px-4 text-sm font-semibold text-[#2F2A24] shadow-lg transition hover:bg-[#FFF8EE]"
+    aria-label="Registrar sonho"
+    title="Sonho"
+    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D8C7B1] bg-white text-lg font-semibold text-[#2F2A24] shadow-lg transition hover:bg-[#FFF8EE] sm:h-12 sm:w-auto sm:px-4 sm:text-sm"
   >
-    🌙 Sonho
+    <span className="sm:hidden">🌙</span>
+    <span className="hidden sm:inline">🌙 Sonho</span>
   </Link>
 
   <Link
     href="/situacoes/nova"
-    className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#2F2A24] px-4 text-sm font-semibold text-white shadow-lg transition hover:opacity-95"
+    aria-label="Registrar situação"
+    title="Situação"
+    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2F2A24] text-lg font-semibold text-white shadow-lg transition hover:opacity-95 sm:h-12 sm:w-auto sm:px-4 sm:text-sm"
   >
-    + Situação
+    <span className="sm:hidden">+</span>
+    <span className="hidden sm:inline">+ Situação</span>
   </Link>
-</div>
+</div>      
 </main>
 );
 }
