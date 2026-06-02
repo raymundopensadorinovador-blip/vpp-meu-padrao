@@ -653,21 +653,28 @@ setRegistrosEmocionais(
             </div>
 
             <div className="no-print flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
-              >
-                Imprimir
-              </button>
+  <button
+    type="button"
+    onClick={() => window.print()}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
+  >
+    Imprimir
+  </button>
 
-              <Link
-                href={`/clinico/pacientes/${paciente.patient_id}`}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
-              >
-                Voltar ao paciente
-              </Link>
-            </div>
+  <Link
+    href={`/clinico/pacientes/${paciente.patient_id}/comparativo-emocional`}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] px-5 text-sm font-semibold text-[#8A2E2B] shadow-sm transition hover:bg-white lg:w-auto"
+  >
+    Comparativo emocional
+  </Link>
+
+  <Link
+    href={`/clinico/pacientes/${paciente.patient_id}`}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
+  >
+    Voltar ao paciente
+  </Link>
+</div> 
           </div>
         </header>
 
