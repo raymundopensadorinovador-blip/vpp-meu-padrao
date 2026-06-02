@@ -485,12 +485,21 @@ export default function EmocoesPage() {
     <main className="min-h-screen bg-[#F7F3EC] px-4 py-6 text-[#2F2A24]">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
         <div className="flex flex-col gap-3 rounded-3xl bg-white p-5 shadow-sm">
-          <Link
-            href="/painel"
-            className="w-fit rounded-full border border-[#D8C7B1] bg-white px-4 py-2 text-sm text-[#5F564C]"
-          >
-            ← Voltar ao painel
-          </Link>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <Link
+    href="/painel"
+    className="inline-flex w-fit items-center justify-center rounded-full border border-[#D8C7B1] bg-white px-4 py-2 text-sm text-[#5F564C] transition hover:bg-[#FFF8EE]"
+  >
+    ← Voltar ao painel
+  </Link>
+
+  <Link
+    href="/painel/emocoes/historico"
+    className="inline-flex w-fit items-center justify-center rounded-full bg-[#2F2A24] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+  >
+    Ver meu histórico emocional
+  </Link>
+</div>
 
           <div>
             <p className="text-sm font-medium text-[#8A7A68]">
@@ -690,12 +699,21 @@ export default function EmocoesPage() {
               </div>
             )}
 
-            <Link
-              href="/painel"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 py-3 text-sm font-semibold text-[#5F564C]"
-            >
-              Voltar ao painel
-            </Link>
+<div className="mt-5 flex flex-col gap-3 sm:flex-row">
+  <Link
+    href="/painel/emocoes/historico"
+    className="inline-flex w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+  >
+    Ver meu histórico emocional
+  </Link>
+
+  <Link
+    href="/painel"
+    className="inline-flex w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 py-3 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+  >
+    Voltar ao painel
+  </Link>
+</div> 
           </section>
         )}
       </div>

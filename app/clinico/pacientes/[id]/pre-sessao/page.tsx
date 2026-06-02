@@ -92,6 +92,21 @@ type SonhoPaciente = {
     created_at: string;
   };
 
+  type RegistroEmocionalPaciente = {
+    id: string;
+    primary_emotion: string;
+    secondary_emotions: string[] | null;
+    body_signal: string | null;
+    dominant_thought: string | null;
+    action_impulse: string | null;
+    context_trigger: string | null;
+    intensity: number;
+    duration: string | null;
+    risk_level: "none" | "moderate" | "high" | string;
+    risk_reason: string | null;
+    created_at: string;
+  };
+
 type ItemResumo = {
   nome: string;
   total: number;
@@ -149,6 +164,15 @@ function contarOcorrencias(lista: string[]) {
     .sort((a, b) => b.total - a.total);
 }
 
+function separarItensTexto(valor: string | null | undefined) {
+  if (!valor) return [];
+
+  return valor
+    .split(/[,;\/\n]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export default function PreSessaoPacientePage() {
   const router = useRouter();
   const params = useParams();
@@ -167,7 +191,10 @@ export default function PreSessaoPacientePage() {
     null
   );
   const [notasAnamnese, setNotasAnamnese] = useState<NotaAnamnese[]>([]);
-const [sonhosPaciente, setSonhosPaciente] = useState<SonhoPaciente[]>([]);
+  const [sonhosPaciente, setSonhosPaciente] = useState<SonhoPaciente[]>([]);
+  const [registrosEmocionais, setRegistrosEmocionais] = useState<
+  RegistroEmocionalPaciente[]
+>([]);
 const [preparacoes, setPreparacoes] = useState<PreparacaoSessao[]>([]);
 
   const [preparacaoEditandoId, setPreparacaoEditandoId] = useState<
@@ -285,7 +312,21 @@ const [preparacoes, setPreparacoes] = useState<PreparacaoSessao[]>([]);
       .limit(5);
     
     setSonhosPaciente((sonhosEncontrados || []) as SonhoPaciente[]);
-      const { data: preparacoesEncontradas } = await supabase
+    
+    const { data: registrosEmocionaisEncontrados } = await supabase
+  .from("emotional_checkins")
+  .select(
+    "id, primary_emotion, secondary_emotions, body_signal, dominant_thought, action_impulse, context_trigger, intensity, duration, risk_level, risk_reason, created_at"
+  )
+  .eq("patient_id", pacienteId)
+  .order("created_at", { ascending: false })
+  .limit(8);
+
+setRegistrosEmocionais(
+  (registrosEmocionaisEncontrados || []) as RegistroEmocionalPaciente[]
+);  
+
+    const { data: preparacoesEncontradas } = await supabase
         .from("clinical_session_preparations")
         .select(
           "id, therapist_id, patient_id, title, session_date, preparation_note, focus_points, questions_to_explore, risk_points, therapist_private_notes, status, created_at, updated_at"
@@ -328,6 +369,39 @@ const [preparacoes, setPreparacoes] = useState<PreparacaoSessao[]>([]);
   const ultimoSonho = useMemo(() => {
     return sonhosPaciente[0] || null;
   }, [sonhosPaciente]);
+
+  const emocoesRecorrentesSonhos = useMemo<ItemResumo[]>(() => {
+    return contarOcorrencias(
+      sonhosPaciente.flatMap((sonho) => separarItensTexto(sonho.main_emotions))
+    ).slice(0, 5);
+  }, [sonhosPaciente]);
+
+  const ultimaLeituraEmocional = useMemo(() => {
+    return registrosEmocionais[0] || null;
+  }, [registrosEmocionais]);
+  
+  const emocoesMaisRecorrentes = useMemo<ItemResumo[]>(() => {
+    return contarOcorrencias(
+      registrosEmocionais.map((registro) => registro.primary_emotion)
+    ).slice(0, 3);
+  }, [registrosEmocionais]);
+  
+  const intensidadeMediaEmocional = useMemo(() => {
+    if (registrosEmocionais.length === 0) return 0;
+  
+    return Math.round(
+      registrosEmocionais.reduce(
+        (soma, registro) => soma + Number(registro.intensity || 0),
+        0
+      ) / registrosEmocionais.length
+    );
+  }, [registrosEmocionais]);
+  
+  const registrosEmocionaisComRisco = useMemo(() => {
+    return registrosEmocionais.filter(
+      (registro) => registro.risk_level !== "none"
+    );
+  }, [registrosEmocionais]);
 
   async function recarregarPreparacoes() {
     if (!paciente || !terapeutaId) return;
@@ -722,6 +796,210 @@ const [preparacoes, setPreparacoes] = useState<PreparacaoSessao[]>([]);
           </div>
         </section>
         <section className="print-card mb-6 rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
+  <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div className="min-w-0">
+      <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
+        Leitura emocional recente
+      </p>
+
+      <h2 className="text-xl font-semibold text-[#2F2A24]">
+        O que o paciente tem sentido
+      </h2>
+
+      <p className="mt-3 text-sm leading-6 text-[#5F564C]">
+        Esta área resume as leituras feitas pelo paciente em “O que estou
+        sentindo agora?”. Não é diagnóstico; é material de observação para
+        preparar a escuta clínica, perceber recorrências e identificar pontos de
+        cuidado.
+      </p>
+    </div>
+
+    <Link
+      href={`/clinico/pacientes/${paciente.patient_id}`}
+      className="no-print inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] sm:w-auto"
+    >
+      Ver ficha completa
+    </Link>
+  </div>
+
+  {registrosEmocionais.length === 0 ? (
+    <div className="rounded-2xl border border-dashed border-[#D8C7B1] bg-[#F7F3EC] p-5">
+      <p className="text-sm font-medium text-[#2F2A24]">
+        Nenhuma leitura emocional registrada até o momento.
+      </p>
+
+      <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+        Quando o paciente usar a área “O que estou sentindo agora?”, os dados
+        aparecerão aqui como apoio para a preparação da sessão.
+      </p>
+    </div>
+  ) : (
+    <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+      <article className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+          Última leitura emocional
+        </p>
+
+        <h3 className="mt-2 break-words text-lg font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+          {ultimaLeituraEmocional?.primary_emotion || "Sem registro"}
+        </h3>
+
+        <p className="mt-1 text-xs text-[#8A7A68]">
+          {formatarDataHora(ultimaLeituraEmocional?.created_at || null)}
+        </p>
+
+        <div className="mt-4 grid gap-3">
+          <ResumoCampo
+            titulo="Corpo"
+            texto={ultimaLeituraEmocional?.body_signal || null}
+          />
+
+          <ResumoCampo
+            titulo="Pensamento dominante"
+            texto={ultimaLeituraEmocional?.dominant_thought || null}
+          />
+
+          <ResumoCampo
+            titulo="Vontade/impulso"
+            texto={ultimaLeituraEmocional?.action_impulse || null}
+          />
+
+          <ResumoCampo
+            titulo="Contexto percebido"
+            texto={ultimaLeituraEmocional?.context_trigger || null}
+          />
+        </div>
+
+        {ultimaLeituraEmocional?.risk_reason && (
+          <div className="mt-3 rounded-2xl border border-[#E8C7C0] bg-red-50 p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#9A4A3F]">
+              Observação de segurança
+            </p>
+
+            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-red-800 [overflow-wrap:anywhere]">
+              {ultimaLeituraEmocional.risk_reason}
+            </p>
+          </div>
+        )}
+      </article>
+
+      <article className="rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+          Recorrência emocional
+        </p>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl bg-white p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+              Leituras
+            </p>
+
+            <p className="mt-2 text-2xl font-semibold text-[#2F2A24]">
+              {registrosEmocionais.length}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+              Média
+            </p>
+
+            <p className="mt-2 text-2xl font-semibold text-[#2F2A24]">
+              {intensidadeMediaEmocional > 0
+                ? `${intensidadeMediaEmocional}/10`
+                : "—"}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+              Atenção
+            </p>
+
+            <p className="mt-2 text-2xl font-semibold text-[#2F2A24]">
+              {registrosEmocionaisComRisco.length}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-2xl bg-white p-4">
+          <p className="text-sm font-semibold text-[#2F2A24]">
+            Emoções mais recorrentes
+          </p>
+
+          {emocoesMaisRecorrentes.length === 0 ? (
+            <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+              Ainda não há dados suficientes.
+            </p>
+          ) : (
+            <div className="mt-3 space-y-2">
+              {emocoesMaisRecorrentes.map((item) => (
+                <div
+                  key={item.nome}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] px-4 py-3 text-sm"
+                >
+                  <span className="break-words font-medium text-[#5F564C] [overflow-wrap:anywhere]">
+                    {item.nome}
+                  </span>
+
+                  <span className="font-semibold text-[#8A2E2B]">
+                    {item.total}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 rounded-2xl bg-white p-4">
+          <p className="text-sm font-semibold text-[#2F2A24]">
+            Leituras recentes
+          </p>
+
+          <div className="mt-3 max-h-56 space-y-2 overflow-y-auto pr-1">
+            {registrosEmocionais.map((registro) => (
+              <div
+                key={registro.id}
+                className="rounded-2xl border border-[#E5DDD2] bg-[#F7F3EC] p-3"
+              >
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="break-words text-sm font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+                      {registro.primary_emotion}
+                    </p>
+
+                    <p className="mt-1 text-xs text-[#8A7A68]">
+                      {formatarDataHora(registro.created_at)}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 sm:justify-end">
+                    <span className="rounded-2xl border border-red-200 bg-red-50/70 px-3 py-2 text-xs font-semibold text-red-700">
+                      {registro.intensity}/10
+                    </span>
+
+                    {registro.risk_level === "high" && (
+                      <span className="rounded-2xl border border-[#E8C7C0] bg-red-50 px-3 py-2 text-xs font-semibold text-[#9A4A3F]">
+                        Risco alto
+                      </span>
+                    )}
+
+                    {registro.risk_level === "moderate" && (
+                      <span className="rounded-2xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs font-semibold text-amber-700">
+                        Atenção clínica
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  )}
+</section>
+        <section className="print-card mb-6 rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
@@ -760,6 +1038,62 @@ const [preparacoes, setPreparacoes] = useState<PreparacaoSessao[]>([]);
             </div>
           ) : (
             <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+              <article className="lg:col-span-2 rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+                      Emoções recorrentes nos sonhos
+                    </p>
+          
+                    <h3 className="mt-2 text-lg font-semibold text-[#2F2A24]">
+                      O que tem aparecido nos relatos oníricos
+                    </h3>
+          
+                    <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+                      Esta leitura considera apenas as emoções principais informadas pelo
+                      paciente nos sonhos recentes. Não interpreta o sonho
+                      automaticamente; apenas organiza repetições emocionais para apoiar a
+                      escuta clínica.
+                    </p>
+                  </div>
+          
+                  <div className="rounded-2xl border border-[#D8C7B1] bg-white px-4 py-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
+                      Sonhos analisados
+                    </p>
+          
+                    <p className="mt-1 text-2xl font-semibold text-[#2F2A24]">
+                      {sonhosPaciente.length}
+                    </p>
+                  </div>
+                </div>
+          
+                {emocoesRecorrentesSonhos.length === 0 ? (
+                  <div className="mt-4 rounded-2xl border border-dashed border-[#D8C7B1] bg-white p-4">
+                    <p className="text-sm leading-6 text-[#5F564C]">
+                      Ainda não há emoções principais suficientes nos sonhos recentes.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                    {emocoesRecorrentesSonhos.map((item) => (
+                      <div
+                        key={item.nome}
+                        className="rounded-2xl border border-[#E5DDD2] bg-white p-3"
+                      >
+                        <p className="break-words text-sm font-semibold text-[#2F2A24] [overflow-wrap:anywhere]">
+                          {item.nome}
+                        </p>
+          
+                        <p className="mt-1 text-xs text-[#8A7A68]">
+                          {item.total} ocorrência(s)
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+          
               <article className="min-w-0 rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A68]">
                   Último sonho registrado
