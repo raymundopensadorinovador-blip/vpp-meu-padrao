@@ -29,6 +29,21 @@ type DestinationType =
   | "neurologista"
   | "outro";
 
+  type RascunhoEncaminhamento = {
+    destinationType: DestinationType;
+    destinationName: string;
+    destinationContact: string;
+    reason: string;
+    clinicalSummary: string;
+    observations: string;
+    therapistLocation: string;
+    therapistRegistry: string;
+    stampText: string;
+    signatureText: string;
+    referralDate: string;
+    incluirComparativoEmocional: boolean;
+  };
+
 const destinos = [
   { value: "medico_clinico", label: "Médico clínico" },
   { value: "psiquiatra", label: "Psiquiatra" },
@@ -42,6 +57,8 @@ export default function NovoEncaminhamentoPage() {
   const params = useParams();
 
   const pacienteId = String(params.id || "");
+
+  const draftKey = `vpp-referral-draft-${pacienteId}`;
 
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
@@ -58,6 +75,8 @@ export default function NovoEncaminhamentoPage() {
   const [reason, setReason] = useState("");
   const [clinicalSummary, setClinicalSummary] = useState("");
   const [observations, setObservations] = useState("");
+  const [incluirComparativoEmocional, setIncluirComparativoEmocional] =
+  useState(false);
 
   const [therapistLocation, setTherapistLocation] = useState("");
   const [therapistRegistry, setTherapistRegistry] = useState("");
@@ -69,7 +88,8 @@ export default function NovoEncaminhamentoPage() {
   });
 
   const [erro, setErro] = useState("");
-  const [sucesso, setSucesso] = useState(""); 
+  const [sucesso, setSucesso] = useState("");
+  const [rascunhoCarregado, setRascunhoCarregado] = useState(false);
 
   useEffect(() => {
     async function carregarDados() {
@@ -153,11 +173,75 @@ export default function NovoEncaminhamentoPage() {
         linked_at: pacienteEncontrado.linked_at,
       });
       
-      setCarregando(false); 
+      const rascunhoSalvo = window.localStorage.getItem(draftKey);
+      
+      if (rascunhoSalvo) {
+        try {
+          const rascunho = JSON.parse(rascunhoSalvo) as Partial<RascunhoEncaminhamento>;
+      
+          if (rascunho.destinationType) {
+            setDestinationType(rascunho.destinationType);
+          }
+      
+          setDestinationName(rascunho.destinationName || "");
+          setDestinationContact(rascunho.destinationContact || "");
+          setReason(rascunho.reason || "");
+          setClinicalSummary(rascunho.clinicalSummary || "");
+          setObservations(rascunho.observations || "");
+          setTherapistLocation(rascunho.therapistLocation || dadosProfissionais?.service_location || "");
+          setTherapistRegistry(rascunho.therapistRegistry || dadosProfissionais?.professional_registry || "");
+          setStampText(rascunho.stampText || dadosProfissionais?.stamp_text || "");
+          setSignatureText(rascunho.signatureText || nomeProfissional);
+          setReferralDate(rascunho.referralDate || new Date().toISOString().slice(0, 10));
+          setIncluirComparativoEmocional(Boolean(rascunho.incluirComparativoEmocional));
+        } catch {
+          window.localStorage.removeItem(draftKey);
+        }
+      }
+      
+      setRascunhoCarregado(true);
+      setCarregando(false);  
     }
 
     carregarDados();
   }, [router, pacienteId]);
+
+  useEffect(() => {
+    if (!rascunhoCarregado || !paciente) return;
+  
+    const rascunho: RascunhoEncaminhamento = {
+      destinationType,
+      destinationName,
+      destinationContact,
+      reason,
+      clinicalSummary,
+      observations,
+      therapistLocation,
+      therapistRegistry,
+      stampText,
+      signatureText,
+      referralDate,
+      incluirComparativoEmocional,
+    };
+  
+    window.localStorage.setItem(draftKey, JSON.stringify(rascunho));
+  }, [
+    rascunhoCarregado,
+    paciente,
+    draftKey,
+    destinationType,
+    destinationName,
+    destinationContact,
+    reason,
+    clinicalSummary,
+    observations,
+    therapistLocation,
+    therapistRegistry,
+    stampText,
+    signatureText,
+    referralDate,
+    incluirComparativoEmocional,
+  ]);
 
   function getDestinoLabel(tipo: DestinationType) {
     return destinos.find((destino) => destino.value === tipo)?.label || "Outro";
@@ -202,7 +286,15 @@ export default function NovoEncaminhamentoPage() {
 
           reason: reason.trim(),
           clinical_summary: clinicalSummary.trim(),
-          observations: observations.trim() || null,
+          observations:
+  [
+    observations.trim(),
+    incluirComparativoEmocional
+      ? "Documento complementar selecionado: comparativo emocional geral do paciente. O terapeuta deverá imprimir ou salvar o comparativo emocional em PDF e enviá-lo junto ao encaminhamento quando considerar clinicamente adequado."
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n") || null,
 
           therapist_name_snapshot: nomeTerapeuta,
           therapist_location: therapistLocation.trim() || null,
@@ -222,6 +314,7 @@ export default function NovoEncaminhamentoPage() {
         }
         
         setSucesso("Encaminhamento salvo com sucesso.");
+        window.localStorage.removeItem(draftKey);
 
         const { data: sessaoAtual } = await supabase.auth.getSession();
         
@@ -492,6 +585,51 @@ export default function NovoEncaminhamentoPage() {
                   disabled={salvando}
                 />
               </label>
+              <div className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4">
+  <label className="flex cursor-pointer items-start gap-3">
+    <input
+      type="checkbox"
+      checked={incluirComparativoEmocional}
+      onChange={(event) =>
+        setIncluirComparativoEmocional(event.target.checked)
+      }
+      disabled={salvando}
+      className="mt-1"
+    />
+
+    <span className="text-sm leading-6 text-[#5F564C]">
+      <span className="font-semibold text-[#2F2A24]">
+        Incluir comparativo emocional como documento complementar.
+      </span>{" "}
+      Marque esta opção apenas se fizer sentido enviar junto ao
+      encaminhamento. O comparativo deve ser impresso ou salvo em PDF
+      separadamente pelo terapeuta.
+    </span>
+  </label>
+
+  {incluirComparativoEmocional && (
+    <div className="mt-4 rounded-2xl border border-[#E5DDD2] bg-white p-4">
+      <p className="text-sm font-semibold text-[#2F2A24]">
+        Comparativo selecionado
+      </p>
+
+      <p className="mt-2 text-sm leading-6 text-[#5F564C]">
+        Ao salvar o encaminhamento, uma observação será incluída indicando que
+        o comparativo emocional geral acompanha o documento como material
+        complementar, sem valor diagnóstico automático.
+      </p>
+
+      <Link
+  href={`/clinico/pacientes/${paciente.patient_id}/comparativo-emocional?origem=novo-encaminhamento`}
+  target="_blank"
+  rel="noopener noreferrer"
+        className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-semibold text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] sm:w-auto"
+      >
+        Abrir comparativo para imprimir/salvar PDF
+      </Link>
+    </div>
+  )}
+</div>
             </div>
           </section>
 
@@ -615,7 +753,31 @@ export default function NovoEncaminhamentoPage() {
             >
               {salvando ? "Salvando..." : "Salvar encaminhamento"}
             </button>
+            <button
+  type="button"
+  disabled={salvando}
+  onClick={() => {
+    const confirmar = window.confirm(
+      "Deseja limpar o rascunho deste encaminhamento? Os campos preenchidos serão apagados."
+    );
 
+    if (!confirmar) return;
+
+    window.localStorage.removeItem(draftKey);
+
+    setDestinationType("medico_clinico");
+    setDestinationName("");
+    setDestinationContact("");
+    setReason("");
+    setClinicalSummary("");
+    setObservations("");
+    setIncluirComparativoEmocional(false);
+    setReferralDate(new Date().toISOString().slice(0, 10));
+  }}
+  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#E8C7C0] bg-white px-5 text-sm font-medium text-[#9A4A3F] shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+>
+  Limpar rascunho
+</button>
             <Link
   href={`/clinico/pacientes/${paciente.patient_id}`}
   className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] sm:w-auto"

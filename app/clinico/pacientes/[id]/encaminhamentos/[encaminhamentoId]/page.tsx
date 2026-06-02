@@ -173,6 +173,12 @@ export default function DetalheEncaminhamentoPage() {
       .join("\n");
   }
   
+  const incluiComparativoEmocional = Boolean(
+    encaminhamento?.observations
+      ?.toLowerCase()
+      .includes("comparativo emocional geral")
+  );
+
   async function copiarTextoEncaminhamento(tipo: "whatsapp" | "email") {
     const texto = montarTextoEncaminhamento();
   
@@ -458,38 +464,53 @@ return (
 </p>
             </div>
 
-            <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
+            <div className="grid w-full gap-3 sm:grid-cols-2 lg:w-[560px]">
   <button
     type="button"
     onClick={imprimirDocumento}
-    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 lg:w-auto"
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
   >
-    Imprimir / Salvar PDF
+    Imprimir / PDF
   </button>
+
+  {incluiComparativoEmocional && (
+    <Link
+      href={`/clinico/pacientes/${pacienteId}/comparativo-emocional`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] px-4 text-sm font-semibold text-[#8A2E2B] shadow-sm transition hover:bg-white"
+    >
+      Comparativo
+    </Link>
+  )}
+
   <button
-  type="button"
-  onClick={abrirWhatsApp}
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-green-200 bg-green-50 px-5 text-sm font-semibold text-green-700 shadow-sm transition hover:bg-green-100 lg:w-auto"
->
-  Abrir WhatsApp
-</button>
-<button
-  type="button"
-  onClick={() => copiarTextoEncaminhamento("whatsapp")}
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
->
-Copiar para WhatsApp
-</button>
-<button
-  type="button"
-  onClick={() => copiarTextoEncaminhamento("email")}
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 px-5 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-100 lg:w-auto"
->
-  Copiar para e-mail
-</button>
+    type="button"
+    onClick={abrirWhatsApp}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-green-200 bg-green-50 px-4 text-sm font-semibold text-green-700 shadow-sm transition hover:bg-green-100"
+  >
+    WhatsApp
+  </button>
+
+  <button
+    type="button"
+    onClick={() => copiarTextoEncaminhamento("whatsapp")}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-4 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
+  >
+    Copiar WhatsApp
+  </button>
+
+  <button
+    type="button"
+    onClick={() => copiarTextoEncaminhamento("email")}
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-100"
+  >
+    Copiar e-mail
+  </button>
+
   <Link
     href={`/clinico/pacientes/${pacienteId}/encaminhamentos/${encaminhamento.id}/editar`}
-    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-4 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
   >
     Editar
   </Link>
@@ -498,14 +519,14 @@ Copiar para WhatsApp
     type="button"
     onClick={handleExcluirEncaminhamento}
     disabled={excluindo}
-    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#E8C7C0] bg-white px-5 text-sm font-semibold text-[#9A4A3F] shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#E8C7C0] bg-white px-4 text-sm font-semibold text-[#9A4A3F] shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
   >
     {excluindo ? "Excluindo..." : "Excluir"}
   </button>
 
   <Link
     href={`/clinico/pacientes/${pacienteId}`}
-    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-5 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE] lg:w-auto"
+    className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-[#D8C7B1] bg-white px-4 text-sm font-medium text-[#5F564C] shadow-sm transition hover:bg-[#FFF8EE]"
   >
     Voltar ao paciente
   </Link>
@@ -605,6 +626,21 @@ Copiar para WhatsApp
       {encaminhamento.clinical_summary}
     </p>
   </section>
+
+  {incluiComparativoEmocional && (
+  <section className="print-document-section mt-5 rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-5 print-document-box">
+    <h3 className="text-sm font-semibold uppercase tracking-wide text-[#8A2E2B]">
+      Documento complementar
+    </h3>
+
+    <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-[#2F2A24] print-document-text">
+      O terapeuta selecionou o comparativo emocional geral como documento
+      complementar deste encaminhamento. O comparativo deve ser impresso ou
+      salvo em PDF separadamente e enviado junto apenas quando fizer sentido
+      clínico.
+    </p>
+  </section>
+)}
 
   {encaminhamento.observations && (
     <section className="print-document-section mt-5 rounded-2xl border border-[#E5DDD2] bg-white p-5 print-document-box">
