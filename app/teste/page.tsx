@@ -1,5 +1,5 @@
 "use client";
-
+import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
@@ -678,11 +678,11 @@ export default function TestePage() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A7A68]">
           Teste VPP — Vetor Psíquico Primário
         </p>
-
+        <ClinicalDisclaimer className="mt-4" />
         <h1 className="break-words text-2xl font-semibold tracking-tight text-[#2F2A24] sm:text-3xl [overflow-wrap:anywhere]">
           36 perguntas para observar seu padrão de funcionamento
         </h1>
-
+      
         <p className="max-w-3xl text-sm leading-relaxed text-[#6F6257]">
           {nomeUsuario
             ? `${nomeUsuario}, responda pensando na forma como você costuma funcionar na prática, principalmente em situações de pressão, vínculo, escolha, frustração e expectativa.`

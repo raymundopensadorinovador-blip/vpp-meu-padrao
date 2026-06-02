@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { supabase } from "@/lib/supabase";
+import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 
 type Role = "paciente" | "terapeuta" | "ambos";
 
@@ -161,6 +162,8 @@ type TerapeutaVinculado = {
   therapist_name: string;
   therapist_email: string;
 };
+
+
 function payloadTemConteudo(valor: unknown): boolean {
   if (typeof valor === "string") {
     return valor.trim().length > 0;
@@ -313,12 +316,13 @@ export default function AnamnesePage() {
   const [nomeUsuario, setNomeUsuario] = useState("");
   const [payload, setPayload] = useState<AnamnesePayload>(payloadInicial);
   const [status, setStatus] = useState<AnamneseStatus>(null);
-const [versaoAtual, setVersaoAtual] = useState(0);
-const [modoEdicao, setModoEdicao] = useState(false);
-const [rascunhoStatus, setRascunhoStatus] = useState("");
+  const [versaoAtual, setVersaoAtual] = useState(0);
+  const [modoEdicao, setModoEdicao] = useState(false);
+  const [rascunhoStatus, setRascunhoStatus] = useState("");
+  const [consentimentoAceito, setConsentimentoAceito] = useState(false);
 
-const [erro, setErro] = useState("");
-const [sucesso, setSucesso] = useState("");
+  const [erro, setErro] = useState("");
+  const [sucesso, setSucesso] = useState("");
 
   useEffect(() => {
     async function carregarAnamnese() {
@@ -525,6 +529,13 @@ const [sucesso, setSucesso] = useState("");
   async function enviarAnamnese(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (!consentimentoAceito) {
+      setErro(
+        "Para enviar a anamnese, confirme que você leu e compreendeu o aviso sobre uso das informações, ausência de diagnóstico e compartilhamento com terapeuta vinculado."
+      );
+      return;
+    }
+
     setErro("");
     setSucesso("");
 
@@ -536,6 +547,7 @@ const [sucesso, setSucesso] = useState("");
     }
 
     setEnviando(true);
+
 
     try {
       const { data, error } = await supabase.rpc("submit_patient_anamnesis", {
@@ -659,7 +671,7 @@ const [sucesso, setSucesso] = useState("");
               <p className="mb-2 text-sm font-medium text-[#8A2E2B]">
                 Anamnese guiada
               </p>
-
+              <ClinicalDisclaimer className="mt-4" />
               <h1 className="text-2xl font-semibold tracking-tight text-[#2F2A24] sm:text-3xl">
                 Uma primeira conversa sobre sua história
               </h1>
@@ -1392,7 +1404,24 @@ const [sucesso, setSucesso] = useState("");
               disabled={camposBloqueados || enviando}
             />
           </SectionCard>
+          <div className="mt-6 rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4 text-sm text-[#3F372F]">
+  <label className="flex items-start gap-3">
+    <input
+      type="checkbox"
+      checked={consentimentoAceito}
+      onChange={(e) => setConsentimentoAceito(e.target.checked)}
+      className="mt-1 h-4 w-4 rounded border-[#C9B79F]"
+    />
 
+    <span className="leading-relaxed">
+      Declaro que compreendi que o VPP — Meu Padrão não realiza diagnóstico e
+      não substitui atendimento profissional. Também compreendo que as
+      informações registradas nesta anamnese poderão ser acessadas pelo meu
+      terapeuta vinculado, quando houver vínculo ativo, com a finalidade de
+      apoiar o acompanhamento terapêutico e a organização clínica.
+    </span>
+  </label>
+</div>
           <section className="rounded-3xl border border-[#E5DDD2] bg-white p-5 shadow-sm sm:p-7">
             <h2 className="text-xl font-semibold text-[#2F2A24]">
               Enviar anamnese
@@ -1421,7 +1450,7 @@ const [sucesso, setSucesso] = useState("");
   ) : (
     <button
       type="submit"
-      disabled={salvando || enviando}
+      disabled={enviando || !consentimentoAceito} 
       className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-[#2F2A24] px-5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
     >
       {enviando

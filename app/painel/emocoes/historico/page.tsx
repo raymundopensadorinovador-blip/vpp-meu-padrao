@@ -51,9 +51,9 @@ function contarOcorrencias(lista: string[]) {
 }
 
 function nomeRisco(riskLevel: string) {
-  if (riskLevel === "high") return "Risco alto";
-  if (riskLevel === "moderate") return "Atenção clínica";
-  return "Sem risco indicado";
+  if (riskLevel === "high") return "Atenção importante";
+  if (riskLevel === "moderate") return "Ponto de atenção";
+  return "Sem ponto de atenção";
 }
 
 function classeRisco(riskLevel: string) {
@@ -249,7 +249,7 @@ export default function HistoricoEmocionalPage() {
 
           <article className="rounded-3xl border border-[#E8C7C0] bg-red-50/60 p-5 shadow-sm">
             <p className="text-sm font-medium text-[#9A4A3F]">
-              Registros com atenção
+            Pontos de atenção
             </p>
 
             <p className="mt-3 text-3xl font-semibold text-[#2F2A24]">
@@ -257,7 +257,7 @@ export default function HistoricoEmocionalPage() {
             </p>
 
             <p className="mt-2 text-sm leading-6 text-[#5F564C]">
-              Leituras que indicaram sofrimento intenso ou possível risco.
+            Leituras que sugeriram sofrimento intenso ou necessidade de cuidado.
             </p>
           </article>
         </section>

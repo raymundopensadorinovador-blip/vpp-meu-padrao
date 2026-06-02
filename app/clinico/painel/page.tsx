@@ -453,13 +453,13 @@ const [erro, setErro] = useState("");
   <section className="mb-6 overflow-hidden rounded-3xl border border-[#E8C7C0] bg-white shadow-sm">
     <div className="border-b border-[#E8C7C0] bg-red-50 p-5 sm:p-7">
       <p className="mb-2 text-sm font-semibold text-[#9A4A3F]">
-        Alerta de segurança emocional
+      Ponto de atenção emocional
       </p>
 
       <h2 className="text-xl font-semibold text-[#2F2A24]">
-        {alertasRisco.length === 1
-          ? "Há 1 alerta clínico novo para acompanhar"
-          : `Há ${alertasRisco.length} alertas clínicos novos para acompanhar`}
+      {alertasRisco.length === 1
+  ? "Há 1 ponto de atenção novo para acompanhar"
+  : `Há ${alertasRisco.length} pontos de atenção novos para acompanhar`}
       </h2>
 
       <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
@@ -481,9 +481,9 @@ const [erro, setErro] = useState("");
               <div className="min-w-0">
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-2xl border border-[#E8C7C0] bg-red-50 px-3 py-2 text-xs font-semibold uppercase text-[#9A4A3F]">
-                    {alerta.risk_level === "high"
-                      ? "Risco alto"
-                      : "Atenção clínica"}
+                  {alerta.risk_level === "high"
+  ? "Atenção importante"
+  : "Ponto de atenção"}
                   </span>
 
                   <span className="rounded-2xl border border-[#D8C7B1] bg-white px-3 py-2 text-xs font-semibold text-[#5F564C]">

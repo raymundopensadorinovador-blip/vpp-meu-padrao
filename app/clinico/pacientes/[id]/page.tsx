@@ -1058,10 +1058,10 @@ carregarPaciente();
         </h2>
 
         <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
-          Esta área reúne as leituras emocionais feitas pelo paciente em “O que
-          estou sentindo agora?”. Não se trata de diagnóstico, mas de material
-          de observação para acompanhar intensidade, recorrências e possíveis
-          momentos de risco.
+        Esta área reúne as leituras emocionais feitas pelo paciente em “O que
+estou sentindo agora?”. Não se trata de diagnóstico, mas de material
+de observação para acompanhar intensidade, recorrências e possíveis
+pontos de cuidado.
         </p>
       </div>
 
@@ -1195,10 +1195,10 @@ carregarPaciente();
                       </span>
 
                       {registro.risk_level === "high" && (
-                        <span className="rounded-2xl border border-[#E8C7C0] bg-red-50 px-3 py-2 text-xs font-semibold text-[#9A4A3F]">
-                          Risco alto
-                        </span>
-                      )}
+  <span className="rounded-2xl border border-[#E8C7C0] bg-red-50 px-3 py-2 text-xs font-semibold text-[#9A4A3F]">
+    Atenção importante
+  </span>
+)} 
 
                       {registro.risk_level === "moderate" && (
                         <span className="rounded-2xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs font-semibold text-amber-700">
@@ -1206,11 +1206,11 @@ carregarPaciente();
                         </span>
                       )}
 
-                      {registro.risk_level === "none" && (
-                        <span className="rounded-2xl border border-[#D8C7B1] bg-[#F7F3EC] px-3 py-2 text-xs font-semibold text-[#5F564C]">
-                          Sem risco indicado
-                        </span>
-                      )}
+{registro.risk_level === "none" && (
+  <span className="rounded-2xl border border-[#D8C7B1] bg-[#F7F3EC] px-3 py-2 text-xs font-semibold text-[#5F564C]">
+    Sem ponto de atenção
+  </span>
+)}  
                     </div>
                   </div>
 

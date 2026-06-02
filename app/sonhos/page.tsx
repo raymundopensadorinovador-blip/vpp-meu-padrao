@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 
 type DreamEntry = {
   id: string;
@@ -330,6 +331,7 @@ export default function SonhosPage() {
 
         <section className="rounded-3xl bg-white p-5 shadow-sm">
           <div className="mb-5 space-y-1">
+          <ClinicalDisclaimer className="mt-4" />
             <h2 className="text-lg font-semibold text-[#2F2A24]">
               {editandoId ? "Editar sonho registrado" : "Registrar novo sonho"}
             </h2>
@@ -519,7 +521,18 @@ export default function SonhosPage() {
                 </label>
               </div>
             </div>
+            <div className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4 text-xs leading-relaxed text-[#5F564C]">
+  <p>
+    Ao salvar este sonho, você compreende que o relato será usado como apoio à
+    reflexão e poderá ser acessado pelo terapeuta vinculado, quando houver
+    vínculo ativo, dentro do acompanhamento clínico.
+  </p>
 
+  <p className="mt-2">
+    O VPP não interpreta sonhos automaticamente, não realiza diagnóstico e não
+    substitui a escuta profissional.
+  </p>
+</div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
                 type="submit"

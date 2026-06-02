@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-
+import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 type RiskLevel = "none" | "moderate" | "high";
 
 type EmotionResult = {
@@ -330,13 +330,13 @@ export default function EmocoesPage() {
         body: JSON.stringify({
           userId: params.therapistId,
           title:
-            params.riskLevel === "high"
-              ? "Alerta clínico urgente no VPP"
-              : "Alerta clínico no VPP",
-          message:
-            params.riskLevel === "high"
-              ? "Um paciente vinculado registrou possível risco emocional importante. Acesse o painel clínico para avaliar."
-              : "Um paciente vinculado registrou sofrimento emocional intenso. Acesse o painel clínico para acompanhar.",
+  params.riskLevel === "high"
+    ? "Ponto de atenção importante no VPP"
+    : "Ponto de atenção no VPP",
+    message:
+    params.riskLevel === "high"
+      ? "Um paciente vinculado registrou respostas que merecem atenção profissional. Acesse o painel clínico para avaliar o contexto."
+      : "Um paciente vinculado registrou sofrimento emocional intenso. Acesse o painel clínico para acompanhar.",   
           url: "/clinico/painel",
           eventType: "generic",
         }),
@@ -486,6 +486,7 @@ export default function EmocoesPage() {
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
         <div className="flex flex-col gap-3 rounded-3xl bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <ClinicalDisclaimer className="mt-4" />  
   <Link
     href="/painel"
     className="inline-flex w-fit items-center justify-center rounded-full border border-[#D8C7B1] bg-white px-4 py-2 text-sm text-[#5F564C] transition hover:bg-[#FFF8EE]"
@@ -633,6 +634,19 @@ export default function EmocoesPage() {
               </div>
             </div>
 
+            <div className="rounded-2xl border border-[#D8C7B1] bg-[#FFF8EE] p-4 text-xs leading-relaxed text-[#5F564C]">
+  <p>
+    Ao salvar este registro, você compreende que ele será usado como apoio à
+    reflexão emocional e poderá ser acessado pelo terapeuta vinculado, quando
+    houver vínculo ativo, para auxiliar o acompanhamento clínico.
+  </p>
+
+  <p className="mt-2">
+    Este registro não representa diagnóstico e não substitui atendimento
+    profissional.
+  </p>
+</div>
+
             {erro && (
               <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 {erro}
@@ -645,7 +659,7 @@ export default function EmocoesPage() {
               disabled={!podeEnviar || loading}
               className="w-full rounded-2xl bg-[#2F2A24] px-5 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? "Analisando..." : "Ver leitura emocional"}
+              {loading ? "Organizando..." : "Ver leitura emocional"}
             </button>
           </div>
         </section>
@@ -678,7 +692,7 @@ export default function EmocoesPage() {
             {riskLevel !== "none" && (
               <div className="mt-4 rounded-2xl border border-[#E8C7C0] bg-red-50 p-4 text-sm leading-relaxed text-red-800">
                 <p className="font-semibold">
-                  Suas respostas indicam sofrimento intenso ou possível risco.
+                Suas respostas sugerem um ponto que merece atenção e pode ser levado ao terapeuta.
                 </p>
                 <p className="mt-2">
                   Isso não é um diagnóstico, mas é importante não lidar com esse

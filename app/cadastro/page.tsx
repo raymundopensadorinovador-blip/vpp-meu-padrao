@@ -260,7 +260,30 @@ export default function CadastroPage() {
                 required
               />
             </label>
+            <div className="rounded-2xl border border-[#E5DDD2] bg-[#F8F4EC] p-4 text-xs leading-relaxed text-[#5F564C]">
+  <p>
+    Ao criar sua conta, você declara que leu e concorda com os{" "}
+    <Link
+      href="/termos"
+      className="font-semibold text-[#7A5A3A] underline underline-offset-2"
+    >
+      Termos de Uso
+    </Link>{" "}
+    e com a{" "}
+    <Link
+      href="/privacidade"
+      className="font-semibold text-[#7A5A3A] underline underline-offset-2"
+    >
+      Política de Privacidade
+    </Link>
+    .
+  </p>
 
+  <p className="mt-2">
+    O VPP — Meu Padrão não realiza diagnóstico e não substitui atendimento
+    profissional.
+  </p>
+</div>
             <button
               type="submit"
               disabled={carregando}

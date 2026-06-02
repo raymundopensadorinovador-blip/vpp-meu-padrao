@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 
 type Role = "paciente" | "terapeuta" | "ambos";
 
@@ -108,7 +109,7 @@ export default function ResultadoPage() {
           <p className="text-sm font-medium text-[#8A2E2B]">
             Carregando resultado
           </p>
-
+          <ClinicalDisclaimer className="mb-6" />
           <h1 className="mt-3 text-2xl font-semibold">
             Buscando sua leitura VPP...
           </h1>
@@ -222,8 +223,8 @@ export default function ResultadoPage() {
       </p>
 
       <p className="mt-2 text-sm leading-6 text-[#5F564C]">
-        Com acompanhamento, essa leitura pode ser aprofundada com mais cuidado,
-        contexto e precisão clínica.
+      Com acompanhamento, essa leitura pode ser aprofundada com mais cuidado,
+      contexto e responsabilidade profissional.
       </p>
     </article>
   </div>
