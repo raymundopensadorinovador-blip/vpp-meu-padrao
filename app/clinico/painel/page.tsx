@@ -353,10 +353,18 @@ const [erro, setErro] = useState("");
         </h1>
 
         <p className="mt-3 max-w-3xl text-sm leading-6 text-[#5F564C]">
-          {nomeUsuario
-            ? `${nomeUsuario}, acompanhe pacientes vinculados, próximas sessões, resultados do teste VPP, anamnese e registros clínicos em um só lugar.`
-            : "Acompanhe pacientes vinculados, próximas sessões, resultados do teste VPP, anamnese e registros clínicos em um só lugar."}
-        </p>
+  {nomeUsuario ? (
+    <>
+      <span className="text-base font-semibold text-[#2F2A24]">
+        {nomeUsuario}
+      </span>
+      , acompanhe pacientes vinculados, próximas sessões, resultados do teste
+      VPP, anamnese e registros clínicos em um só lugar.
+    </>
+  ) : (
+    "Acompanhe pacientes vinculados, próximas sessões, resultados do teste VPP, anamnese e registros clínicos em um só lugar."
+  )}
+</p> 
       </div>
 
       <div className="grid w-full gap-3 sm:grid-cols-2 lg:w-[460px]">

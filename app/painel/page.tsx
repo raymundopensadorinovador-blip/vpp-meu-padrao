@@ -392,10 +392,18 @@ setNomeUsuario(perfil.name || "");
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-6 text-[#5F564C]">
-                {nomeUsuario
-                  ? `${nomeUsuario}, este é seu espaço para observar padrões, registrar situações reais e acompanhar repetições do seu funcionamento.`
-                  : "Este é seu espaço para observar padrões, registrar situações reais e acompanhar repetições do seu funcionamento."}
-              </p>
+  {nomeUsuario ? (
+    <>
+      <span className="text-base font-semibold text-[#2F2A24]">
+        {nomeUsuario}
+      </span>
+      , este é seu espaço para observar padrões, registrar situações reais e
+      acompanhar repetições do seu funcionamento.
+    </>
+  ) : (
+    "Este é seu espaço para observar padrões, registrar situações reais e acompanhar repetições do seu funcionamento."
+  )}
+</p>
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
