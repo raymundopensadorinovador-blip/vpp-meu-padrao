@@ -8,8 +8,8 @@ Instrumento exploratório v1.0, separado do teste VPP existente. Não é diagnó
 - Atalhos em /painel e /clinico/painel.
 - NEXT_PUBLIC_TIM01_ENABLED ausente ou diferente de true: demonstração apenas.
 - Após revisão ética, privacidade, termo completo e autorização: aplicar schema revisado, cadastrar participantes adultos autorizados (active=true) por operação administrativa e habilitar a variável. A variável não é uma barreira de segurança; o RLS e os grants controlam a escrita.
-- Respostas enviadas são imutáveis para o participante, com versão, consentimento e data do servidor. Retirada/exclusão mediante procedimento formal da equipe, antes de abertura do piloto.
-- Não misturar respostas de pesquisa com prontuários clínicos ou conceder acesso automático a todos os terapeutas.
+- Respostas enviadas são imutáveis para o participante, com versão, consentimento e data do servidor. A autorização de consulta clínica é opcional e revogável pelo histórico; aplica-se aos vínculos ativos atuais ou futuros enquanto vigente. Retirada/exclusão mediante procedimento formal da equipe, antes de abertura do piloto.
+- Não misturar respostas de pesquisa com prontuários clínicos ou conceder acesso automático a todos os terapeutas. A ficha do paciente contém link para consulta das respostas compartilhadas; o histórico é separado. O RLS proposto depende de confirmar que get_linked_patients_for_therapist() devolve somente vínculos ativos do usuário autenticado.
 
 ## Próxima etapa: área restrita do pesquisador
 O repositório é público: não publicar gabarito, regras de previsão reservadas nem dados de participantes nele. Armazenar regras em estrutura privada com autorização no servidor, versionamento e registro de alterações. Definir equipe de pesquisa e escopo de acesso; não confiar em um papel informado pelo navegador. O painel clínico existente não constitui autorização de pesquisa.
@@ -23,7 +23,7 @@ O repositório é público: não publicar gabarito, regras de previsão reservad
 ## Bloqueios de ativação
 - Confirmar projeto Supabase e esquema existente; executar SQL somente em ambiente autorizado.
 - Revisar consentimento completo, segurança, governança e requisitos éticos aplicáveis; não cadastrar voluntários antes disso.
-- Validar RLS com duas contas de teste, incluindo tentativa de acesso cruzado e escrita sem inscrição.
+- Validar RLS com contas fictícias de paciente, terapeuta vinculado e não vinculado; confirmar negativa sem consentimento, após revogação ou encerramento do vínculo, escrita sem inscrição e impossibilidade de editar respostas. Conferir assinatura e implementação do RPC existente antes de aplicar o SQL.
 - Implementar área restrita do pesquisador, chave de pontuação e protocolo de observação.
 - Executar npm run build e teste mobile, de navegação, item omitido, revisão, envio duplicado e falha de conexão.
 - Manter o piloto desabilitado até revisão e aprovação.
