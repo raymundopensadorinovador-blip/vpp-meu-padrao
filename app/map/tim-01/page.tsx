@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 import { QUESTIONS, OPTIONS } from "@/lib/tim01-items";
+import { Tim01ResponseSummary } from "@/components/Tim01Results";
 
 type Answer = typeof OPTIONS[number][0];
 const enabled = process.env.NEXT_PUBLIC_TIM01_ENABLED === "true";
@@ -101,7 +102,8 @@ export default function Tim01Page() {
         {!ready ? <p>Carregando…</p> : done ? (
           <article className="space-y-4 rounded-3xl border border-[#E5DDD2] bg-white p-6" aria-live="polite">
             <h2 className="text-xl font-semibold">{live ? "Respostas recebidas" : "Simulação concluída"}</h2>
-            <p>{live ? "Seu registro foi enviado. Este instrumento não fornece diagnóstico nem interpretação clínica." : "Nenhuma resposta foi armazenada ou enviada. O resultado experimental não é apresentado nesta tela."}</p>
+            <p>{live ? "Seu registro foi enviado. Este instrumento não fornece diagnóstico nem interpretação clínica." : "Nenhuma resposta foi armazenada ou enviada. Abaixo está o resumo das escolhas fictícias desta simulação."}</p>
+            <Tim01ResponseSummary answers={answers}/>
             <button onClick={reset} className={secondary}>Voltar ao início</button>
             {live && <Link href="/map/tim-01/historico" className="block font-semibold underline">Meu histórico TIM-01</Link>}
           </article>
