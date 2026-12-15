@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import CdmEnrollmentRequest from "@/components/CdmEnrollmentRequest";
 import {supabase} from "@/lib/supabase";
 
 export default function ResearchConsentPage(){
@@ -23,5 +24,5 @@ export default function ResearchConsentPage(){
  return <main className="min-h-screen bg-[#F7F3EC] px-4 py-8 text-[#2F2A24]"><section className="mx-auto max-w-xl space-y-4"><Link href="/painel" className="text-sm underline">Voltar ao painel</Link><article className="rounded-3xl bg-white p-5 space-y-3"><h1 className="text-xl font-semibold">Minha participação na pesquisa MAP</h1><p className="text-sm">A participação em pesquisa é independente do atendimento clínico. Este módulo não substitui o termo completo de consentimento. A inscrição depende da aprovação do protocolo e de consentimento específico, documentado pela equipe.</p>
  {status&&<p className="font-semibold text-sm">{status.active?"Autorização de pesquisa registrada (não significa estudo ativo).":status.recorded?"Autorização retirada.":"Nenhuma autorização de pesquisa registrada."}</p>}
  {status?.active&&<button disabled={busy} onClick={()=>void withdraw()} className="rounded-xl border border-[#D8C7B1] px-4 py-3 text-sm font-semibold">Retirar autorização de pesquisa</button>}
- <p className="text-xs">A retirada bloqueia novas consultas e exportações com seus dados. Arquivos anteriormente exportados exigem gestão pela equipe conforme o protocolo. Isso não altera o vínculo clínico nem equivale à eliminação do prontuário.</p>{message&&<p role="status" className="text-sm">{message}</p>}</article></section></main>;
+ <p className="text-xs">A retirada bloqueia novas consultas e exportações com seus dados. Arquivos anteriormente exportados exigem gestão pela equipe conforme o protocolo. Isso não altera o vínculo clínico nem equivale à eliminação do prontuário.</p>{message&&<p role="status" className="text-sm">{message}</p>}</article><CdmEnrollmentRequest/></section></main>;
 }
