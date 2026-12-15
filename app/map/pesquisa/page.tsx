@@ -132,6 +132,7 @@ export default function ResearchPage(){
  {!ready?<p>Verificando autorização…</p>:dataset&&authenticated&&<>
  <div className="flex flex-wrap gap-2">{mode==="live"&&<button disabled={busy} onClick={()=>void reload()} className={btn}>Atualizar dados</button>}<button disabled={busy||(mode==="live"&&!access?.may_export)} onClick={()=>void exportData()} className={btn}>Exportar {mode==="demo"?"simulação":"CSV pseudonimizado"}</button></div>
  <Link href="/map/pesquisa/gestao" className="inline-flex rounded-xl bg-[#2F2A24] px-4 py-3 text-sm font-semibold text-white">Gestão de participantes</Link>
+ <Link href="/map/pesquisa/simulacao" className="inline-flex rounded-xl border border-[#D8C7B1] px-4 py-3 text-sm font-semibold">Laboratório de simulação</Link>
  <Stats rows={rows}/>
  <MapPilotPanel rows={rows} demo={mode==="demo"}/>
  <CdmResearchPanel demo={mode==="demo"} mayExport={!!access?.may_export}/>
