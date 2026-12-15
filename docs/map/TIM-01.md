@@ -56,3 +56,10 @@ O repositório é público: não publicar gabarito, regras de previsão reservad
 - Não recuperar memórias, induzir relatos nem identificar o instante exato de trauma ou PRF automaticamente. Não expor previsões durante coleta prospectiva. Minimizar informações pessoais; demonstração só com dados fictícios.
 - Teste SQL transacional revertido: criação e revisão pelo autor vinculado, rejeição de revisão cruzada, rejeição de hipótese parcialmente sustentada sem justificativa, bloqueio do paciente, não vinculado e acesso revogado. Privilégios de edição e leitura anônima negados; nenhuma entrada fictícia permaneceu.
 - Coleta real ainda desabilitada. Futuro PRF e acompanhamento RFV requerem protocolo e validação próprios.
+
+## PRF — Registro de candidatos V1.0
+- Migração aplicada: map_prf_candidate_registry_v1. Cadastro clínico reservado ao terapeuta autor, vinculado e autorizado; sem edição ou exclusão direta pelo cliente. Revisões preservam versões anteriores.
+- Exige fonte do rastreamento na mesma tentativa, autor e dimensão, de padrão atual, ativação, manutenção ou possibilidade de mudança. Fontes contrariadas ou substituídas não podem fundamentar novos candidatos; a interface sinaliza fonte antiga para reavaliação. A retirada de candidato é uma revisão, não exclusão.
+- Campos obrigatórios: manutenção possível, candidato, justificativa, alternativas/refutação, indicador observável, referência inicial (pode ser não medida), mudança esperada, limites de segurança e prazo de revisão proposto (7/14/30/60/90 dias). Estados: proposto, em investigação, retirado. Nenhum estado confirma causalidade ou eficácia.
+- Testes SQL transacionais revertidos: inserção, revisão, rejeição de fonte de outra dimensão e fonte substituída, bloqueio de leitura por paciente, não vinculado e após revogação; privilégios de edição/exclusão/leitura anônima negados. Nenhum dado de teste persistido.
+- PRF é hipótese de trabalho. Não prescreve intervenção, não identifica trauma nem substitui profissional qualificado. Concordância do paciente e plano RFV devem ser avaliados separadamente. Coleta real permanece desabilitada; demonstração isolada no navegador.
