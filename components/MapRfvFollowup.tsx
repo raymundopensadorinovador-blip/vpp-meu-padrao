@@ -34,8 +34,8 @@ function TimelineChart({rows,start}:{rows:Checkin[];start:string}){
 }
 
 export default function MapRfvFollowup({planId,indicator,reviewDays,clinical,demo=false,eligible=false,historical=false}:{planId:string;indicator:string;reviewDays:number;clinical:boolean;demo?:boolean;eligible?:boolean;historical?:boolean}){
- const [start,setStart]=useState<Start|null>(demo&&clinical?{plan_id:planId,started_at:sampleStart,version:"MAP-rfv-followup/1.0"}:null);
- const [rows,setRows]=useState<Checkin[]>(demo&&clinical?sampleRows.map(r=>({...r,plan_id:planId})):[]);
+ const [start,setStart]=useState<Start|null>(demo&&clinical&&planId==="demo-plan"?{plan_id:planId,started_at:sampleStart,version:"MAP-rfv-followup/1.0"}:null);
+ const [rows,setRows]=useState<Checkin[]>(demo&&clinical&&planId==="demo-plan"?sampleRows.map(r=>({...r,plan_id:planId})):[]);
  const [reviews,setReviews]=useState<Review[]>([]);
  const [ready,setReady]=useState(demo);
  const [busy,setBusy]=useState(false);
