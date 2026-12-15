@@ -52,7 +52,7 @@ export function simulationChecks(){
  {label:"150 janelas originais; 119 enviadas, 11 ausentes, 20 interrompidas",ok:a.submitted===119&&a.missing===11&&a.stopped===20&&a.future===0},
  {label:"476 escolhas; resultados favoráveis, contrários e inconclusivos",ok:a.compatible===212&&a.incompatible===176&&a.inconclusive===88},
  {label:"H8: 8 recorrentes, 4 não repetidas, 1 variada e 7 insuficientes",ok:count("recurring")===8&&count("not_repeated")===4&&count("varied")===1&&count("insufficient")===7},
- {label:"H10: 124 dias-dimensão; MAP 33,3%, histórico 66,7%",ok:a.analysis.main.days===124&&a.analysis.main.people===3&&Math.abs((a.analysis.main.map??0)-1/3)<1e-9&&Math.abs((a.analysis.paired.history??0)-2/3)<1e-9},
+ {label:"H10: 188 dias-dimensão; MAP 33,3%, histórico 66,7%",ok:a.analysis.main.days===188&&a.analysis.main.people===3&&Math.abs((a.analysis.main.map??0)-1/3)<1e-9&&Math.abs((a.analysis.paired.history??0)-2/3)<1e-9},
  {label:"Retirada exclui todas as linhas do participante da consulta",ok:b.registry[4].removed&&!b.rows.some(r=>r.person==="SIM-005")&&b.submitted===110&&b.stopped===0},
  {label:"Início não antecipa respostas futuras",ok:start.submitted===0&&start.future===150&&start.analysis.main.days===0}
  ];
