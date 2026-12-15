@@ -37,7 +37,9 @@ export default function Tim01History({patientId}: Props) {
             return;
           }
         }
-        const {data: attempts,error: issue} = await supabase.from("map_tim01_attempts").select(columns).eq("participant_id",clinical?patientId:userId).order("submitted_at",{ascending:false});
+        let query = supabase.from("map_tim01_attempts").select(columns).eq("participant_id",patientId || userId);
+        if (clinical) query = query.eq("share_with_linked_therapists",true);
+        const {data: attempts,error: issue} = await query.order("submitted_at",{ascending:false});
         if(issue) throw issue;
         if(active){setRows((attempts||[]) as Attempt[]);setUid(userId);setReady(true);setStatus("");}
       } catch { if(active) setStatus("Não foi possível carregar os registros. Confira a conexão ou tente novamente."); }
