@@ -12,12 +12,12 @@ Status: proposta de viabilidade observacional; não aprovada, não pré-registra
 - Até cinco voluntários adultos para viabilidade inicial, justificado pela capacidade de acompanhamento e revisão individual. Não é amostra de validação estatística. Testar primeiro com contas fictícias. Não iniciar recrutamento sem aprovação ética e termo específico.
 - O atendimento habitual não é condicionado à participação; não induzir eventos adversos ou alterar tratamento para a pesquisa.
 
-## Calendário a implementar
+## Calendário implementado no CDM-01/1.0
 - T0: consentimento de pesquisa, uma tentativa TIM-01/1.0 por participante, congelamento das previsões com versão e horário do servidor.
 - Dias decorridos 0–13: 14 janelas consecutivas de 24h a partir do envio do TIM-01; observação das quatro dimensões uma vez por janela.
 - Dias decorridos 14–29: 16 janelas posteriores; mesmas perguntas. Nenhuma mudança de regras baseada na segunda fase.
 - Uma entrada programada por dimensão e janela, escolhendo a ocorrência natural mais recente daquela dimensão (sem escolher pela adequação à hipótese). Categorias A/B, mista/outra, sem oportunidade/condição segura, prefere não responder. Diferenciar janela não respondida. Nunca induzir conflitos ou situações difíceis.
-- Horário habitual de registro acordado com participante, fuso e janela indicados no app. Janela de ocorrência definida pela hora do servidor relativa à submissão; registro até o dia adicional após a janela total, conforme regras a revisar. Registrar atraso separadamente; não preencher dias ausentes retrospectivamente como se fossem contemporâneos. O módulo diário programado ainda não existe; registros espontâneos atuais não constituem essa amostra.
+- Horário habitual próximo ao encerramento de cada janela, acordado com participante. Janela de 24 horas relativa à submissão do TIM-01 e prazo indicado pelo servidor no app. CDM-01 exige envio dentro da própria janela; sem tolerância retroativa (diferentemente do relato espontâneo). Essa decisão preserva a separação temporal entre fases, mas pode reduzir cobertura e precisa de revisão antes da coleta. Uma sessão finalizada por janela, quatro escolhas, sem edição. As escolhas podem ser omitidas explicitamente. Relatos espontâneos não integram a amostra CDM.
 - Durante a observação não divulgar previsões ao participante; avaliador independente sem acesso à previsão a desenvolver. Evitar feedback que induza respostas. Cuidado clínico habitual continua.
 
 ## Regras analíticas propostas, versão MAP-pilot-analysis/0.1
@@ -42,3 +42,9 @@ Status: proposta de viabilidade observacional; não aprovada, não pré-registra
 - Brasil. Lei 14.874/2024: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14874.htm
 - Brasil. Decreto 12.651/2025: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12651.htm
 - Consolidated guidance for behavioral intervention pilot and feasibility studies (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC10998328/ (orientação geral de viabilidade, não valida MAP nem define tamanho da nossa amostra).
+
+## Implementação CDM-01/1.0
+- Migração aplicada: map_cdm01_daily_sessions_and_separate_research_v1. Inscrição privada por participante e tentativa fixa, consentimento separado, configuração de pesquisa ativa, inscrição TIM ativa e previsão anterior ou simultânea ao envio do TIM-01. Administração após autorização formal; nenhuma inscrição real criada. 
+- RPCs autenticadas consultam somente o próprio calendário, enviam uma sessão por janela atual e retornam somente respostas pessoais, sem previsão. Tabelas privadas sem acesso direto. Sessões imutáveis, quatro escolhas a/b/mixed/none/skip; ausência de sessão permanece distinta. Sem texto livre, notificações ou preenchimento retroativo.
+- Central de Pesquisa: API e CSV separados, 30 janelas por participante com estado enviado/ausente/aberto/futuro, quatro observações por sessão, cobertura, recusas, sem oportunidade, comparação H8/H10. Retirada exclui novas consultas. Inscrição inativa preserva histórico consentido para análise; distinguir interrupção de ausência na futura versão. Proibir dupla função pesquisador/participante e prevenir acesso à previsão durante piloto no protocolo; avaliação independente ainda pendente. 
+- Teste SQL transacional revertido: pesquisa desabilitada, janela correta, rejeição passada/futura/incompleta/duplicada, conta não inscrita, acesso por pesquisador, calendário de 30 dias, resultados compatível/incompatível, exclusão de identificadores originais, permissão de exportação e retirada. Nenhum dado fictício persistido. Não altera produção nem ativa coleta real.
