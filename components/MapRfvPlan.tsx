@@ -11,7 +11,7 @@ type Plan=Draft&{id:string;attempt_id:string;created_at:string;version:string};
 type Decision={id:string;plan_id:string;phase:string;decision:string;created_at:string};
 const blank:Draft={prf_id:"",goal:"",starting_point:"",indicator:"",target:"",followup:"",safety_limits:"",review_days:14,status:"proposal",supersedes:null};
 const demoPrf:Prf={id:"demo-prf",retrospective_id:"demo-retro",candidate:"Exemplo fictício de ponto de mudança relacionado ao reconhecimento",status:"under_review",supersedes:null};
-const demoPlan:Plan={...blank,id:"demo-plan",attempt_id:"demo",prf_id:"demo-prf",goal:"Ter mais liberdade para organizar meu esforço e descanso.",starting_point:"Exemplo fictício: registro inicial de cinco situações na semana.",indicator:"Número semanal de situações em que a pessoa relata esforço além do planejado, considerando o contexto.",target:"Avaliar se a pessoa relata maior liberdade de escolha, sem comprometer suas necessidades.",followup:"Conversar com o profissional sobre o que aconteceu e o que fez sentido para a pessoa.",safety_limits:"Interromper e conversar com o profissional se houver sofrimento significativo, agravamento ou desejo de parar.",created_at:"2026-12-15T12:00:00Z",version:"MAP-rfv/1.0"};
+const demoPlan:Plan={...blank,id:"demo-plan",attempt_id:"demo",prf_id:"demo-prf",goal:"Ter mais liberdade para organizar meu esforço e descanso.",starting_point:"Exemplo fictício: registro inicial de cinco situações na semana.",indicator:"Número semanal de situações em que a pessoa relata esforço além do planejado, considerando o contexto.",target:"Avaliar se a pessoa relata maior liberdade de escolha, sem comprometer suas necessidades.",followup:"Conversar com o profissional sobre o que aconteceu e o que fez sentido para a pessoa.",safety_limits:"Interromper e conversar com o profissional se houver sofrimento significativo, agravamento ou desejo de parar.",created_at:"2026-09-01T11:00:00Z",version:"MAP-rfv/1.0"};
 const columns="id,attempt_id,prf_id,goal,starting_point,indicator,target,followup,safety_limits,review_days,status,supersedes,created_at,version";
 const cls="mt-1 w-full rounded-xl border border-[#D8C7B1] bg-white p-3 text-sm";
 const fields:{key:keyof Pick<Draft,"goal"|"starting_point"|"indicator"|"target"|"followup"|"safety_limits">;label:string;hint:string;max:number}[]=[
@@ -30,7 +30,7 @@ function PlanDetails({plan}:{plan:Plan}){
 }
 export default function MapRfvPlan({attemptId,submittedAt,clinical=false,demo=false,shared=true}:{attemptId?:string;submittedAt?:string;clinical?:boolean;demo?:boolean;shared?:boolean}){
  const [plans,setPlans]=useState<Plan[]>(demo?[demoPlan]:[]);
- const [decisions,setDecisions]=useState<Decision[]>([]);
+ const [decisions,setDecisions]=useState<Decision[]>(demo&&clinical?[{id:"demo-agreement",plan_id:"demo-plan",phase:"response",decision:"agree",created_at:"2026-09-01T11:30:00Z"}]:[]);
  const [prfs,setPrfs]=useState<Prf[]>(demo?[demoPrf]:[]);
  const [retros,setRetros]=useState<Retro[]>(demo?[{id:"demo-retro",uncertainty:"uncertain",supersedes:null}]:[]);
  const [draft,setDraft]=useState<Draft>(blank);
