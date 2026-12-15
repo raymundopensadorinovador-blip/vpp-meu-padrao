@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import CdmReminderAdmin from "@/components/CdmReminderAdmin";
 import {supabase} from "@/lib/supabase";
 type Event={event:string;at:string};
 type Row={code:string;state:string;bound:boolean;day:number|null;sessions:number;events:Event[]};
@@ -49,7 +50,7 @@ export default function Management(){
  {selectedRow.state==="approved"&&!selectedRow.bound&&<p className="text-sm">Aguardando primeira aplicação elegível do TIM-01. A vinculação é automática.</p>}
  {!["closed","withdrawn","completed"].includes(selectedRow.state)&&<button className="block rounded-xl border px-4 py-3 text-sm" disabled={busy} onClick={()=>void action("close")}>Encerrar participação</button>}
  <details><summary className="cursor-pointer text-sm font-semibold">Histórico administrativo</summary>{selectedRow.events.length?selectedRow.events.map((e,i)=><p key={i} className="mt-2 text-xs">{events[e.event]} · {new Date(e.at).toLocaleString("pt-BR")}</p>):<p className="text-xs">Sem eventos no exemplo.</p>}</details></section>}
- <p className="text-xs">Encerramento suspende novos registros, mas conserva histórico consentido. Retirada do consentimento é um direito do participante e exclui novas consultas científicas. Não há envio automático de notificações nesta versão.</p>
+ <CdmReminderAdmin demo={demo}/><p className="text-xs">Encerramento suspende novos registros, mas conserva histórico consentido. Retirada do consentimento exclui novas consultas científicas. Lembretes push dependem da liberação específica de envio.</p>
  </>}
  </section></main>;
 }
