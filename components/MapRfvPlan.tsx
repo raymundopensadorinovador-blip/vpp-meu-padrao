@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from "react";
 import {supabase} from "@/lib/supabase";
+import MapRfvFollowup from "@/components/MapRfvFollowup";
 
 type Prf={id:string;retrospective_id:string;candidate:string;status:string;supersedes:string|null};
 type Retro={id:string;uncertainty:string;supersedes:string|null};
@@ -119,6 +120,7 @@ export default function MapRfvPlan({attemptId,submittedAt,clinical=false,demo=fa
       {p.status==="proposal"&&shared&&d==="Aguardando decisão"&&<><button disabled={busy} onClick={()=>void decide(p,"agree")} className="rounded-xl bg-[#2F2A24] px-3 py-2 text-sm text-white">Concordo com a proposta</button><button disabled={busy} onClick={()=>void decide(p,"decline")} className="rounded-xl border border-[#D8C7B1] px-3 py-2 text-sm">Não concordo</button></>}
       {d==="Concordância registrada"&&<button disabled={busy} onClick={()=>void decide(p,"withdraw")} className="rounded-xl border border-[#D8C7B1] px-3 py-2 text-sm">Retirar concordância</button>}
      </div>}
+     <MapRfvFollowup key={p.id} planId={p.id} indicator={p.indicator} reviewDays={p.review_days} clinical={clinical} demo={demo} eligible={shared&&p.status==="proposal"&&d==="Concordância registrada"&&!stale}/>
     </article>;
    })}
    {clinical&&eligibleTime&&<article className="space-y-3 rounded-xl bg-white p-4">
@@ -132,9 +134,9 @@ export default function MapRfvPlan({attemptId,submittedAt,clinical=false,demo=fa
     <label className="flex gap-2 text-xs"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Revisei o texto que será compartilhado, os limites e a necessidade de decisão voluntária. {demo?"Usei dados fictícios.":"Não incluí notas privadas."}</label>
     <div className="flex gap-2 flex-wrap"><button disabled={!canSave} onClick={()=>void save()} className="rounded-xl bg-[#2F2A24] px-4 py-3 text-sm font-semibold text-white disabled:opacity-40">{busy?"Registrando…":"Registrar versão"}</button><button disabled={busy} onClick={reset} className="rounded-xl border border-[#D8C7B1] px-3 py-2 text-sm">Cancelar / limpar</button></div>
    </article>}
-   <details className="rounded-xl bg-white p-3"><summary className="cursor-pointer text-sm font-semibold">Histórico de versões e decisões ({plans.length})</summary>{plans.map(p=><article key={p.id} className="mt-3 space-y-2 border-t border-[#E5DDD2] pt-2"><p className="text-xs">{fmt(p.created_at)} · {oldPlans.has(p.id)?"Versão anterior":stateLabel(p.status)} · {decisionLabel(decisions,p.id)}</p><PlanDetails plan={p}/>{decisions.filter(d=>d.plan_id===p.id).map(d=><p key={d.id} className="text-xs">{fmt(d.created_at)} · {d.decision==="agree"?"Concordou":d.decision==="decline"?"Não concordou":"Retirou concordância"}</p>)}{!clinical&&oldPlans.has(p.id)&&decisionLabel(decisions,p.id)==="Concordância registrada"&&<button disabled={busy} onClick={()=>void decide(p,"withdraw")} className="text-xs underline">Retirar concordância desta versão anterior</button>}</article>)}</details>
+   <details className="rounded-xl bg-white p-3"><summary className="cursor-pointer text-sm font-semibold">Histórico de versões e decisões ({plans.length})</summary>{plans.map(p=><article key={p.id} className="mt-3 space-y-2 border-t border-[#E5DDD2] pt-2"><p className="text-xs">{fmt(p.created_at)} · {oldPlans.has(p.id)?"Versão anterior":stateLabel(p.status)} · {decisionLabel(decisions,p.id)}</p><PlanDetails plan={p}/>{oldPlans.has(p.id)&&<MapRfvFollowup key={p.id} planId={p.id} indicator={p.indicator} reviewDays={p.review_days} clinical={clinical} demo={demo} historical/>}{decisions.filter(d=>d.plan_id===p.id).map(d=><p key={d.id} className="text-xs">{fmt(d.created_at)} · {d.decision==="agree"?"Concordou":d.decision==="decline"?"Não concordou":"Retirou concordância"}</p>)}{!clinical&&oldPlans.has(p.id)&&decisionLabel(decisions,p.id)==="Concordância registrada"&&<button disabled={busy} onClick={()=>void decide(p,"withdraw")} className="text-xs underline">Retirar concordância desta versão anterior</button>}</article>)}</details>
   </>}
   {notice&&<p role="status" className="text-sm">{notice}</p>}
-  <p className="text-xs">O registro longitudinal de medidas e a avaliação de sustentabilidade ainda serão implementados. Este módulo não recomenda ou executa intervenções.</p>
+  <p className="text-xs">O acompanhamento longitudinal está vinculado a cada versão. A avaliação permanece descritiva e profissional, sem comprovação automática de RFV.</p>
  </section>;
 }
