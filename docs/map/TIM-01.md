@@ -27,3 +27,10 @@ O repositório é público: não publicar gabarito, regras de previsão reservad
 - Implementar área restrita do pesquisador, chave de pontuação e protocolo de observação.
 - Executar npm run build e teste mobile, de navegação, item omitido, revisão, envio duplicado e falha de conexão.
 - Manter o piloto desabilitado até revisão e aprovação.
+
+## Motor de análise v1.0 implementado
+- Resumo neutro das seis opções ao concluir a demonstração ou envio; sem resultado diagnóstico para o participante.
+- Migração `map_tim01_versioned_scoring_predictions`: cálculo automático por tentativa no banco; regra privada, versão fixa, quatro contrastes e hipóteses registradas no momento da submissão. Omissões tornam a dimensão incompleta; não são zeros. Contraste de 25 pontos é exploratório.
+- A área clínica consulta as previsões somente para tentativas compartilhadas por paciente com vínculo ativo. O exemplo fictício aparece quando a coleta está desligada. Não divulgar previsões durante a observação independente.
+- Testes SQL em transações revertidas: leitura pelo próprio participante, acesso do terapeuta vinculado, bloqueio de usuário não vinculado, bloqueio de previsão pelo participante, revogação e encerramento do vínculo; reativação direta negada. Sem persistência de dados fictícios.
+- Auditoria prospectiva com resultados observados e comparação com baseline permanece pendente. Manter a coleta real desligada até revisão ética e de consentimento e validação ponta a ponta.
