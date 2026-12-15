@@ -2,6 +2,7 @@
 
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
+import MapPilotPanel from "@/components/MapPilotPanel";
 import {supabase} from "@/lib/supabase";
 import {HYPOTHESES,DOMAINS,VERDICTS,compare,makeDemo,type Dataset,type ResearchRow,type HypothesisReview} from "@/lib/map-research";
 
@@ -130,6 +131,7 @@ export default function ResearchPage(){
  {!ready?<p>Verificando autorização…</p>:dataset&&authenticated&&<>
  <div className="flex flex-wrap gap-2">{mode==="live"&&<button disabled={busy} onClick={()=>void reload()} className={btn}>Atualizar dados</button>}<button disabled={busy||(mode==="live"&&!access?.may_export)} onClick={()=>void exportData()} className={btn}>Exportar {mode==="demo"?"simulação":"CSV pseudonimizado"}</button></div>
  <Stats rows={rows}/>
+ <MapPilotPanel rows={rows} demo={mode==="demo"}/>
  <section className="rounded-3xl bg-white p-5 space-y-3"><h2 className="text-xl font-semibold">Registro das 12 hipóteses</h2><p className="text-xs">Formulações de trabalho e critérios candidatos a um protocolo. Não são resultados. Revisões preservadas; não ajustar hipóteses depois de observar dados sem registrar nova versão de estudo.</p>
  <div className="grid gap-2 sm:grid-cols-2">{HYPOTHESES.map(h=>{const last=[...dataset.reviews].reverse().find(r=>r.hypothesis===h.id);return <button key={h.id} onClick={()=>{setHyp(h.id);setVerdict("not_tested");setEvidence("");setLimits("");}} aria-pressed={hyp===h.id} className={"rounded-xl border p-3 text-left "+(hyp===h.id?"border-[#8A2E2B] bg-[#FFF8EE]":"border-[#E5DDD2]")}><span className="block text-xs">MAP-H{h.id} · {h.group}</span><strong className="block text-sm">{h.title}</strong><span className="text-xs">{last?name(VERDICTS,last.verdict):"Ainda não testada"}</span></button>;})}</div>
  <article className="rounded-xl bg-[#F7F3EC] p-4 space-y-2 text-sm"><h3 className="font-semibold">MAP-H{current.id} · {current.title}</h3><p>{current.statement}</p><p><strong>Investigação proposta:</strong> {current.method}</p><p><strong>Resultado contrário esperado:</strong> {current.counter}</p><p><strong>Limitação:</strong> {current.limit}</p></article>
