@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 
 import { QUESTIONS, OPTIONS } from "@/lib/tim01-items";
 import { Tim01ResponseSummary } from "@/components/Tim01Results";
+import { Tim01Observation } from "@/components/Tim01Audit";
 
 type Answer = typeof OPTIONS[number][0];
 const enabled = process.env.NEXT_PUBLIC_TIM01_ENABLED === "true";
@@ -104,6 +105,7 @@ export default function Tim01Page() {
             <h2 className="text-xl font-semibold">{live ? "Respostas recebidas" : "Simulação concluída"}</h2>
             <p>{live ? "Seu registro foi enviado. Este instrumento não fornece diagnóstico nem interpretação clínica." : "Nenhuma resposta foi armazenada ou enviada. Abaixo está o resumo das escolhas fictícias desta simulação."}</p>
             <Tim01ResponseSummary answers={answers}/>
+            {!live && <Tim01Observation demo/>}
             <button onClick={reset} className={secondary}>Voltar ao início</button>
             {live && <Link href="/map/tim-01/historico" className="block font-semibold underline">Meu histórico TIM-01</Link>}
           </article>
