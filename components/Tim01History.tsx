@@ -8,6 +8,7 @@ import { Tim01ResponseSummary, Tim01ClinicalResult, DEMO_DOMAINS, type Tim01Pred
 
 import { Tim01Observation, Tim01Audit } from "@/components/Tim01Audit";
 import MapFunctional from "@/components/MapFunctional";
+import MapRetrospective from "@/components/MapRetrospective";
 
 type Attempt = { id: string; version: string; submitted_at: string; answers: string[]; share_with_linked_therapists: boolean };
 type Props = { patientId?: string };
@@ -82,7 +83,7 @@ export default function Tim01History({patientId}: Props) {
         </header>
         {status && <p role="status" className="rounded-2xl bg-white p-4">{status}</p>}
         {notice && <p role="status" className="rounded-2xl bg-white p-4">{notice}</p>}
-        {ready && clinical && !enabled && <><Tim01ClinicalResult domains={DEMO_DOMAINS} version="TIM-01-score/1.0" demo/><Tim01Audit demo/><MapFunctional demo/></>}
+        {ready && clinical && !enabled && <><Tim01ClinicalResult domains={DEMO_DOMAINS} version="TIM-01-score/1.0" demo/><Tim01Audit demo/><MapFunctional demo/><MapRetrospective demo/></>}
         {analysisError && <p role="alert" className="rounded-2xl bg-white p-4">Não foi possível consultar as previsões. As respostas continuam disponíveis.</p>}
         {ready && !rows.length && <p className="rounded-2xl bg-white p-4">{clinical?"Nenhum registro compartilhado disponível.":"Nenhuma resposta enviada."}</p>}
         {ready && rows.map(r=>(
@@ -95,7 +96,7 @@ export default function Tim01History({patientId}: Props) {
             </div>}
             {r.version==="TIM-01/1.0" && r.answers.length===16 && <Tim01ResponseSummary answers={r.answers}/>}
             {clinical && predictions.filter(p=>p.attempt_id===r.id).map(p=><Tim01ClinicalResult key={p.attempt_id} domains={p.domains} version={p.rule_version} date={p.calculated_at}/>)}
-            {clinical ? <><Tim01Audit attemptId={r.id}/><MapFunctional attemptId={r.id} domains={predictions.find(p=>p.attempt_id===r.id)?.domains} ruleVersion={predictions.find(p=>p.attempt_id===r.id)?.rule_version} calculatedAt={predictions.find(p=>p.attempt_id===r.id)?.calculated_at}/></> : <Tim01Observation attemptId={r.id} submittedAt={r.submitted_at}/>}
+            {clinical ? <><Tim01Audit attemptId={r.id}/><MapFunctional attemptId={r.id} domains={predictions.find(p=>p.attempt_id===r.id)?.domains} ruleVersion={predictions.find(p=>p.attempt_id===r.id)?.rule_version} calculatedAt={predictions.find(p=>p.attempt_id===r.id)?.calculated_at}/><MapRetrospective attemptId={r.id}/></> : <Tim01Observation attemptId={r.id} submittedAt={r.submitted_at}/>}
             {clinical && !predictions.some(p=>p.attempt_id===r.id) && <p className="mt-3 text-sm">Nenhuma previsão experimental registrada para esta tentativa.</p>}
             {r.version==="TIM-01/1.0" && r.answers.length===16 ? <ol className="mt-4 space-y-3">
               {QUESTIONS.map((q,i)=><li key={i} className="rounded-xl bg-[#F7F3EC] p-3"><p className="text-sm font-medium">{i+1}. {q}</p><p className="mt-1 text-sm text-[#5F564C]">{OPTIONS.find(([code])=>code===r.answers[i])?.[1]||"Não disponível"}</p></li>)}
