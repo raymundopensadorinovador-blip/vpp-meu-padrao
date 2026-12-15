@@ -1,6 +1,11 @@
--- TIM-01 pilot draft. Do NOT execute in production until project, consent,
--- ethics, data retention and permissions are reviewed and approved.
-begin;
+revoke update on public.therapist_patient_links from public, anon, authenticated;
+grant update (status,ended_reason,ended_note,ended_at) on public.therapist_patient_links to authenticated;
+create function public.map_guard_link_client_update() returns trigger language plpgsql security invoker set search_path = '' as 'begin
+if current_user in (''authenticated'',''anon'') and (old.therapist_id is distinct from new.therapist_id or old.patient_id is distinct from new.patient_id or old.id is distinct from new.id or old.created_at is distinct from new.created_at or new.status not in (''encerrado'',''ended'',''inactive'')) then raise exception ''link_update_not_permitted'' using errcode = ''42501''; end if;
+return new;
+end;';
+revoke all on function public.map_guard_link_client_update() from public, anon, authenticated;
+create trigger map_guard_link_client_update before update on public.therapist_patient_links for each row execute function public.map_guard_link_client_update();
 create table public.map_tim01_enrollments (
   participant_id uuid primary key references auth.users(id) on delete cascade,
   active boolean not null default false,
@@ -43,14 +48,8 @@ with check ((select auth.uid()) = participant_id and exists (
 ) and started_at <= now() + interval '5 minutes' and started_at >= now() - interval '1 day');
 create index map_tim01_attempts_participant_idx on public.map_tim01_attempts(participant_id, submitted_at desc);
 
--- DRAFT: verify that this existing RPC returns a set with patient_id, checks
--- auth.uid(), role and only currently active links. Inspect its implementation
--- and grants before executing this policy; do not use if any check fails.
-create policy tim01_attempt_linked_therapist_read
-on public.map_tim01_attempts for select to authenticated
-using (share_with_linked_therapists and participant_id in (
-  select p.patient_id from public.get_linked_patients_for_therapist() p
-));
+create policy tim01_attempt_linked_therapist_read on public.map_tim01_attempts for select to authenticated
+using (share_with_linked_therapists and exists (select 1 from public.therapist_patient_links l where l.patient_id = map_tim01_attempts.participant_id and l.therapist_id = (select auth.uid()) and l.status = 'ativo'));
 -- Owner may only revoke sharing; answer content remains immutable.
 grant update (share_with_linked_therapists) on public.map_tim01_attempts to authenticated;
 create policy tim01_attempt_owner_revoke
@@ -60,4 +59,3 @@ with check ((select auth.uid()) = participant_id and not share_with_linked_thera
 -- No access for unrelated therapists, no anonymous read, no public research key.
 -- Verify access under patient, linked therapist, unrelated therapist and ended link.
 -- Research dashboard/consent-specific permissions must be reviewed separately.
-commit;
