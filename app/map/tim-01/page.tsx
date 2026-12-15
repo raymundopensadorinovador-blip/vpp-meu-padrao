@@ -4,30 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-const QUESTIONS = [
-  "Meu valor como pessoa permanece, mesmo quando não consigo corresponder às expectativas dos outros.",
-  "Evitar determinadas discordâncias é uma forma de preservar os relacionamentos importantes da minha vida.",
-  "Antes de tomar decisões importantes, preciso ter a aprovação das pessoas que considero importantes.",
-  "Reconhecer que estou errado pode contribuir para meu desenvolvimento.",
-  "Demonstrar competência é uma das principais formas de garantir que as pessoas continuem me valorizando.",
-  "Posso expressar meus sentimentos sem considerar isso uma demonstração de fraqueza.",
-  "Posso tomar decisões diferentes das expectativas das pessoas próximas, sem necessariamente desrespeitá-las.",
-  "Manter minhas convicções, mesmo quando recebo informações contrárias, ajuda a preservar quem eu sou.",
-  "Posso descansar sem precisar justificar meu descanso pela quantidade de coisas que realizei.",
-  "Esconder determinadas fragilidades é uma forma de evitar que as pessoas se afastem de mim.",
-  "É mais seguro deixar que pessoas mais experientes decidam por mim, mesmo quando tenho condições de decidir.",
-  "Uma experiência desconfortável pode contribuir para meu crescimento sem necessariamente representar uma ameaça.",
-  "Quando meu esforço não é reconhecido, sinto que preciso fazer ainda mais para demonstrar meu valor.",
-  "Posso discordar de alguém importante para mim sem que isso signifique o fim do nosso vínculo.",
-  "Posso solicitar ajuda sem abrir mão da responsabilidade pelas minhas próprias escolhas.",
-  "Quando uma maneira de agir já me protegeu no passado, continuar utilizando essa estratégia costuma ser mais seguro do que experimentar outra."
-] as const;
-const OPTIONS = [
-  ["A", "Aceitaria completamente"], ["B", "Aceitaria parcialmente"],
-  ["C", "Precisaria refletir ou dependeria da situação"],
-  ["D", "Descartaria parcialmente"], ["E", "Descartaria completamente"],
-  ["X", "Prefiro não responder"]
-] as const;
+import { QUESTIONS, OPTIONS } from "@/lib/tim01-items";
+
 type Answer = typeof OPTIONS[number][0];
 const enabled = process.env.NEXT_PUBLIC_TIM01_ENABLED === "true";
 const primary = "rounded-2xl bg-[#2F2A24] px-5 py-3 font-semibold text-white disabled:opacity-40";
@@ -40,6 +18,7 @@ export default function Tim01Page() {
   const [step, setStep] = useState(-1);
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [share, setShare] = useState(false);
   const [answers, setAnswers] = useState<(Answer | "")[]>(Array(16).fill(""));
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -80,6 +59,7 @@ export default function Tim01Page() {
     setStep(-1);
     setDone(false);
     setConsent(false);
+    setShare(false);
     setAdult(false);
     setError("");
   }
@@ -95,7 +75,7 @@ export default function Tim01Page() {
       const { error: issue } = await supabase.from("map_tim01_attempts").insert({
         id: runId, participant_id: data.user.id, version: "TIM-01/1.0",
         consent_version: "pilot-1", adult_confirmed: true, consent_confirmed: true,
-        answers, started_at: startedAt
+        answers, started_at: startedAt, share_with_linked_therapists: share
       });
       if (issue) {
         // Reconcile a retry after an uncertain network response.
@@ -123,16 +103,19 @@ export default function Tim01Page() {
             <h2 className="text-xl font-semibold">{live ? "Respostas recebidas" : "Simulação concluída"}</h2>
             <p>{live ? "Seu registro foi enviado. Este instrumento não fornece diagnóstico nem interpretação clínica." : "Nenhuma resposta foi armazenada ou enviada. O resultado experimental não é apresentado nesta tela."}</p>
             <button onClick={reset} className={secondary}>Voltar ao início</button>
+            {live && <Link href="/map/tim-01/historico" className="block font-semibold underline">Meu histórico TIM-01</Link>}
           </article>
         ) : step < 0 ? (
           <article className="space-y-4 rounded-3xl border border-[#E5DDD2] bg-white p-6">
             <h2 className="text-xl font-semibold">Antes de começar</h2>
+            {live && <Link href="/map/tim-01/historico" className="block text-sm font-semibold underline">Consultar meu histórico e permissões</Link>}
             <p>São 16 afirmações. Escolha o que você aceitaria ou descartaria. Não há respostas certas ou erradas. Você pode pular qualquer item ou interromper a participação.</p>
             <p className="text-sm">Este instrumento está em investigação. Não diagnostica traumas, não identifica o inconsciente e não substitui atendimento profissional.</p>
             {live && <>
               <p className="text-sm">Participação voluntária. O envio registra suas respostas, identificação da conta, versão e datas para a pesquisa autorizada. Não escreva informações de terceiros. A equipe responsável deve fornecer previamente o termo completo, canais de contato e condições de retirada dos dados.</p>
               <label className="flex gap-3"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)} /> Tenho 18 anos ou mais.</label>
               <label className="flex gap-3"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} /> Li o termo completo fornecido pela equipe e concordo voluntariamente em enviar minhas respostas.</label>
+              <label className="flex gap-3"><input type="checkbox" checked={share} onChange={e=>setShare(e.target.checked)} /> Autorizo a consulta destas respostas pelos meus terapeutas com vínculo ativo, inclusive vínculos futuros enquanto esta autorização estiver vigente. Posso revogá-la no histórico.</label>
             </>}
             <button className={primary} disabled={live && (!adult || !consent)} onClick={start}>{live ? "Iniciar questionário" : "Iniciar demonstração"}</button>
           </article>
@@ -140,6 +123,7 @@ export default function Tim01Page() {
           <article className="space-y-4 rounded-3xl border border-[#E5DDD2] bg-white p-6">
             <h2 className="text-xl font-semibold">Revisar e concluir</h2>
             <p>{count} de 16 itens registrados, incluindo {answers.filter(a=>a==="X").length} não respondidos.</p>
+            {live && <p className="text-sm">Compartilhamento clínico: {share ? "Autorizado para terapeutas com vínculo ativo" : "Não autorizado"}. Você pode voltar ao início para alterar sua escolha.</p>}
             <div className="grid grid-cols-4 gap-2">{answers.map((a,i)=><button key={i} disabled={busy} className={secondary} onClick={()=>setStep(i)} aria-label={"Revisar questão "+(i+1)}>{i+1}: {a}</button>)}</div>
             {error && <p role="alert" className="text-[#8A2E2B]">{error}</p>}
             <button className={primary} disabled={busy || count!==16} onClick={submit}>{busy ? "Enviando…" : live ? "Enviar respostas" : "Concluir simulação"}</button>
