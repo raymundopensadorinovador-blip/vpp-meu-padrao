@@ -450,6 +450,7 @@ const [erro, setErro] = useState("");
     </article>
   </div>
 </header>
+        <section className="mb-6 rounded-3xl border border-[#D8C7B1] bg-[#FFF8EE] p-5 shadow-sm"><p className="text-xs font-semibold text-[#8A2E2B]">Projeto MAP · Pesquisa</p><h2 className="mt-2 text-xl font-semibold">Central de Pesquisa MAP</h2><p className="mt-2 text-sm leading-6 text-[#5F564C]">Hipóteses, auditoria, comparadores e dados pseudonimizados. Acesso real restrito a pesquisadores autorizados.</p><Link href="/map/pesquisa" className="mt-4 inline-flex rounded-2xl bg-[#2F2A24] px-5 py-3 text-sm font-semibold text-white">Acessar</Link></section>
         <section className="mb-6 rounded-3xl border border-[#D8C7B1] bg-[#FFF8EE] p-5 shadow-sm sm:p-7">
           <p className="text-sm font-semibold text-[#8A2E2B]">Projeto MAP · Pesquisa</p>
           <h2 className="mt-2 text-xl font-semibold">TIM-01 — Internalizações</h2>
