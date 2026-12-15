@@ -7,7 +7,7 @@ const labels={insufficient:"Insuficiente",varied:"Variado na fase inicial",recur
 export default function MapPilotPanel({rows,demo}:{rows:ResearchRow[];demo:boolean}){
  const a=useMemo(()=>analyzePilot(demo?pilotFixture():rows),[rows,demo]);
  const sample=a.regularities.filter(r=>r.result!=="insufficient");
- const checked=demo&&a.main.days===14&&a.main.people===4&&Math.abs((a.main.map??0)-17/24)<1e-9&&a.regularities.filter(r=>r.result==="recurring").length===2&&a.regularities.filter(r=>r.result==="not_repeated").length===1;
+ const checked=demo&&a.main.days===14&&a.main.people===4&&Math.abs((a.main.map??0)-29/48)<1e-9&&a.regularities.filter(r=>r.result==="recurring").length===2&&a.regularities.filter(r=>r.result==="not_repeated").length===1;
  return <section className="space-y-4 rounded-3xl bg-white p-5">
  <header><p className="text-xs font-semibold text-[#8A2E2B]">{PILOT_VERSION}</p><h2 className="text-xl font-semibold">Piloto H8 e H10 · análise temporal</h2><p className="mt-2 text-sm">{demo?"Simulação específica com cinco participantes fictícios, separada da demonstração geral.":"Análise exploratória de relatos espontâneos disponíveis; não constitui a amostra do piloto programado."} A coleta diária programada ainda não foi implementada.</p></header>
  <div className="grid grid-cols-2 gap-2"><div className="rounded-xl bg-[#F7F3EC] p-3"><strong>Primeiros 14 dias</strong><p className="text-xs">Dias decorridos 0–13: regra histórica individual.</p></div><div className="rounded-xl bg-[#F7F3EC] p-3"><strong>16 dias seguintes</strong><p className="text-xs">Dias 14–29: avaliação em dados posteriores. Nenhuma recalibração.</p></div></div>
