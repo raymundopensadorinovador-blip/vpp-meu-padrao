@@ -685,6 +685,12 @@ carregarPaciente();
 </div>  
   </div>
 </header>
+        <section className="mb-6 rounded-3xl border border-[#D8C7B1] bg-[#FFF8EE] p-5 shadow-sm">
+          <p className="text-sm font-semibold text-[#8A2E2B]">Projeto MAP · TIM-01</p>
+          <h2 className="mt-2 text-xl font-semibold">Internalizações — registros do paciente</h2>
+          <p className="mt-2 text-sm leading-6 text-[#5F564C]">Consulte respostas autorizadas para acompanhamento, sem conclusões diagnósticas automáticas.</p>
+          <Link href={`/clinico/pacientes/${paciente.patient_id}/tim-01`} className="mt-4 inline-flex rounded-2xl bg-[#2F2A24] px-5 py-3 text-sm font-semibold text-white">Consultar TIM-01</Link>
+        </section>
         {mostrandoEncerrarVinculo && (
   <section className="mb-6 rounded-3xl border border-[#E8C7C0] bg-white p-5 shadow-sm sm:p-7">
     <div className="mb-5">
