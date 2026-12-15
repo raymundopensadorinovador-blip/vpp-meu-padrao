@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import Link from "next/link";
+import CdmReminderPreference from "@/components/CdmReminderPreference";
 import {supabase} from "@/lib/supabase";
 const ITEMS=[
  {label:"Reconhecimento e desempenho",context:"Depois de um esforço, houve crítica ou falta de reconhecimento?",a:"Aumentei meu esforço ou busquei aprovação para recuperar reconhecimento.",b:"Mantive o esforço planejado ou ajustei apenas o necessário."},
@@ -66,6 +67,7 @@ export default function CdmPage(){
  <p className="text-xs">As primeiras 14 janelas são de observação inicial; as 16 seguintes, de verificação. Não há pontuação nem previsão visível ao participante.</p>
  {!demo&&status?.window_end&&<p className="text-xs">Encerramento da janela: {new Date(status.window_end).toLocaleString("pt-BR")}. A hora do servidor define o prazo.</p>}
  <div className="flex gap-2 flex-wrap">{demo?<><button disabled={busy||demoDay>=30} className={btn} onClick={()=>{setDemoDay(d=>d+1);setAnswers(["","","",""]);setNotice("Dia simulado avançado. Dias não enviados permanecem ausentes.");}}>Avançar dia simulado</button><button disabled={busy} onClick={()=>{setDemoRows([]);setDemoDay(0);setAnswers(["","","",""]);setNotice("Demonstração reiniciada.");}} className="rounded-xl border px-3 py-2 text-sm">Reiniciar</button></>:<button disabled={busy} onClick={()=>setRefresh(v=>v+1)} className="rounded-xl border px-3 py-2 text-sm">Atualizar situação</button>}</div></div>
+ <CdmReminderPreference demo={demo}/>
  {allowed&&<article className="rounded-3xl bg-white p-5 space-y-4"><h2 className="font-semibold">Registro desta janela</h2><p className="text-sm">Considere somente o período desde o início da janela atual. Responda de preferência perto do encerramento. Para cada questão, considere a situação natural mais recente, sem provocar situações ou mudar sua conduta. Se não aconteceu ou não era seguro, marque essa opção. Você pode preferir não responder.</p>
  {ITEMS.map((q,i)=><fieldset key={q.label} className="space-y-2 border-t border-[#E5DDD2] pt-3"><legend className="font-semibold text-sm">{i+1}. {q.label}</legend><p className="text-sm">{q.context}</p>{[["a",q.a],["b",q.b],["mixed","Outra reação, ambas ou não sei identificar."],["none","Não houve oportunidade ou não era seguro."],["skip","Prefiro não responder."]].map(([v,l])=><label className="flex gap-2 rounded-xl border border-[#E5DDD2] p-3 text-sm" key={v}><input type="radio" name={"cdm-"+i} checked={answers[i]===v} onChange={()=>setAnswers(prev=>prev.map((a,j)=>i===j?v:a))}/>{l}</label>)}</fieldset>)}
  <p className="text-xs">{answers.filter(Boolean).length}/4 escolhas. Não há preenchimento retroativo de janelas encerradas.</p><button className={btn} disabled={!complete||busy} onClick={()=>void submit()}>{busy?"Registrando…":"Enviar sessão diária"}</button></article>}
