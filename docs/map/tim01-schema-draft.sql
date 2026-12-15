@@ -24,14 +24,15 @@ create table public.map_tim01_attempts (
     and cardinality(answers) = 16 and array_position(answers, null) is null
     and answers <@ array['A','B','C','D','E','X']::text[]
   ),
+  share_with_linked_therapists boolean not null default false,
   started_at timestamptz not null,
   submitted_at timestamptz not null default now()
 );
 alter table public.map_tim01_attempts enable row level security;
 revoke all on public.map_tim01_attempts from public, anon, authenticated;
-grant select (id, participant_id, version, consent_version, adult_confirmed, consent_confirmed, answers, started_at, submitted_at)
+grant select (id, participant_id, version, consent_version, adult_confirmed, consent_confirmed, answers, started_at, submitted_at, share_with_linked_therapists)
   on public.map_tim01_attempts to authenticated;
-grant insert (id, participant_id, version, consent_version, adult_confirmed, consent_confirmed, answers, started_at)
+grant insert (id, participant_id, version, consent_version, adult_confirmed, consent_confirmed, answers, started_at, share_with_linked_therapists)
   on public.map_tim01_attempts to authenticated;
 create policy tim01_attempt_self_read on public.map_tim01_attempts for select to authenticated
 using ((select auth.uid()) = participant_id);
@@ -42,6 +43,21 @@ with check ((select auth.uid()) = participant_id and exists (
 ) and started_at <= now() + interval '5 minutes' and started_at >= now() - interval '1 day');
 create index map_tim01_attempts_participant_idx on public.map_tim01_attempts(participant_id, submitted_at desc);
 
--- No therapist-wide or anonymous read access. No browser access to the research key.
+-- DRAFT: verify that this existing RPC returns a set with patient_id, checks
+-- auth.uid(), role and only currently active links. Inspect its implementation
+-- and grants before executing this policy; do not use if any check fails.
+create policy tim01_attempt_linked_therapist_read
+on public.map_tim01_attempts for select to authenticated
+using (share_with_linked_therapists and participant_id in (
+  select p.patient_id from public.get_linked_patients_for_therapist() p
+));
+-- Owner may only revoke sharing; answer content remains immutable.
+grant update (share_with_linked_therapists) on public.map_tim01_attempts to authenticated;
+create policy tim01_attempt_owner_revoke
+on public.map_tim01_attempts for update to authenticated
+using ((select auth.uid()) = participant_id)
+with check ((select auth.uid()) = participant_id and not share_with_linked_therapists);
+-- No access for unrelated therapists, no anonymous read, no public research key.
+-- Verify access under patient, linked therapist, unrelated therapist and ended link.
 -- Research dashboard/consent-specific permissions must be reviewed separately.
 commit;
